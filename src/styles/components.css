@@ -898,58 +898,6 @@
   color: var(--text);
 }
 
-/* numbered list used by the workbench section */
-
-.werk ul {
-  list-style: none;
-  counter-reset: werk;
-  margin: 0;
-  padding: 0;
-}
-
-.werk li {
-  counter-increment: werk;
-  position: relative;
-  margin: 0;
-  padding: 20px 0 22px 76px;
-  border-top: 1px solid var(--rule);
-}
-
-.werk li:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-
-.werk li::before {
-  content: counter(werk, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 18px;
-  font-family: var(--display);
-  font-size: 2.1rem;
-  line-height: 0.9;
-  color: rgba(255, 255, 255, 0.18);
-}
-
-.werk li::marker {
-  content: none;
-}
-
-.werk li strong {
-  display: block;
-  margin-bottom: 2px;
-  font-family: var(--display);
-  font-size: 1.5rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-
-.werk li p,
-.werk li > *:not(strong) {
-  color: var(--text-2);
-}
-
 /* ---------------------------------------------------------------- */
 /* empty state                                                       */
 /* ---------------------------------------------------------------- */
@@ -1254,9 +1202,6 @@
     margin-left: 0;
     text-align: left;
     justify-items: start;
-  }
-  .werk li {
-    grid-template-columns: 48px minmax(0, 1fr);
   }
 }
 

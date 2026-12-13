@@ -580,17 +580,6 @@ export function renderHome(ctx, lang, item, paths) {
 </section>`
     : ''
 
-  const werkstatt = slots.werkstatt
-    ? `<section class="sec sec--dark">
-  <div class="wrap">
-    ${sectionHead(slots.werkstatt_eyebrow || (lang === 'de' ? 'Werkstatt' : 'Workbench'), slots.werkstatt_titel || (lang === 'de' ? 'Aktuell in Arbeit' : 'In progress'))}
-    <div class="split split--reverse">
-      <div class="prose werk">${md(slots.werkstatt, ctx)}</div>
-    </div>
-  </div>
-</section>`
-    : ''
-
   const cta = `<section class="cta">
   <div class="wrap cta__in">
     <p class="eyebrow">${esc(t.contact)}</p>
@@ -606,7 +595,7 @@ export function renderHome(ctx, lang, item, paths) {
     lang,
     title: '',
     description: slots.untertitel || '',
-    body: [hero(ctx, slots, lang, paths, item.data), intro, worksSection, baSection, werkstatt, cta].join('\n'),
+    body: [hero(ctx, slots, lang, paths, item.data), intro, worksSection, baSection, cta].join('\n'),
     paths,
     navKey: 'home',
     bodyClass: 'page-home',
