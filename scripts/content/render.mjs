@@ -179,7 +179,9 @@ function card(ctx, work, lang, index, wide = false) {
     ${media}
     <div class="card__body">
       <div class="card__top">
-        <h3 class="card__title">${esc(work.title[lang])}</h3>
+        <h3 class="card__title"><span class="card__n">${String(index + 1).padStart(2, '0')}</span>${esc(
+    work.title[lang]
+  )}</h3>
         <span class="card__year">${esc(work.jahr || '')}</span>
       </div>
       ${work.tools ? `<p class="card__meta">${esc(work.tools)}</p>` : ''}
@@ -415,23 +417,72 @@ ${footer(ctx, lang)}
 /* page bodies                                                         */
 /* ------------------------------------------------------------------ */
 
+/* Hamburg silhouette, drawn simple on purpose — it reads as a city, not a logo. */
+function skyline() {
+  return `<svg class="hero__sky" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <g fill="currentColor">
+    <rect x="0" y="176" width="58" height="84"/>
+    <rect x="58" y="160" width="46" height="100"/>
+    <polygon points="58,160 81,146 104,160"/>
+    <rect x="104" y="188" width="40" height="72"/>
+    <rect x="150" y="206" width="120" height="54"/>
+    <rect x="158" y="196" width="18" height="14"/>
+    <rect x="188" y="196" width="18" height="14"/>
+    <rect x="218" y="196" width="18" height="14"/>
+    <rect x="288" y="150" width="34" height="110"/>
+    <rect x="296" y="104" width="18" height="50"/>
+    <polygon points="305,44 313,104 297,104"/>
+    <rect x="303" y="28" width="4" height="18"/>
+    <rect x="356" y="72" width="9" height="188"/>
+    <rect x="347" y="98" width="27" height="26"/>
+    <rect x="358" y="20" width="3" height="52"/>
+    <rect x="392" y="146" width="76" height="114"/>
+    <rect x="468" y="168" width="38" height="92"/>
+    <rect x="506" y="128" width="54" height="132"/>
+    <rect x="512" y="114" width="30" height="16"/>
+    <rect x="584" y="196" width="248" height="64"/>
+    <path d="M584 196C604 156 616 150 634 168c18 18 30-18 50-10s32 38 52 18 32-34 52-16 32 8 44 36z"/>
+    <rect x="852" y="158" width="70" height="102"/>
+    <rect x="922" y="176" width="44" height="84"/>
+    <rect x="966" y="164" width="30" height="96"/>
+    <rect x="1000" y="146" width="336" height="5"/>
+    <rect x="1062" y="94" width="10" height="166"/>
+    <rect x="1218" y="94" width="10" height="166"/>
+    <rect x="1230" y="186" width="96" height="74"/>
+    <rect x="1336" y="116" width="6" height="144"/>
+    <rect x="1338" y="116" width="72" height="4"/>
+    <rect x="1382" y="120" width="2" height="32"/>
+    <rect x="1356" y="120" width="20" height="6"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M1067 98 1000 148M1067 98 1100 148M1067 98 1160 148M1067 98 1330 148M1223 98 1100 148M1223 98 1160 148"/>
+  </g>
+</svg>`
+}
+
 function hero(ctx, slots, lang, paths, data) {
   const t = T[lang]
   const media = assetOf(ctx, data.hero_bild)
   const title = slots.titel || (lang === 'de' ? 'Video.\nBild.\nHamburg.' : 'Video.\nImage.\nHamburg.')
   const sub = slots.untertitel || ''
   return `<section class="hero">
-  ${media ? `<div class="hero__media">${imgTag(ctx, media, { alt: '', sizes: '100vw', eager: true, className: 'hero__img' })}</div>` : ''}
-  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__bg" aria-hidden="true">
+    ${media ? `<div class="hero__media">${imgTag(ctx, media, { alt: '', sizes: '100vw', eager: true, className: 'hero__img' })}</div>` : ''}
+    <span class="hero__light hero__light--l"></span>
+    <span class="hero__light hero__light--r"></span>
+    ${skyline()}
+    <span class="hero__battenburg"></span>
+    <span class="hero__fade"></span>
+  </div>
   <div class="wrap hero__in">
     <p class="eyebrow">${esc(slots.eyebrow || 'Portfolio')}</p>
     <h1 class="hero__t">${headline(title)}</h1>
     ${sub ? `<p class="hero__s">${esc(sub)}</p>` : ''}
     <div class="hero__b">
-      <a class="btn btn--primary" href="${ctx.base}${lang === 'de' ? 'arbeiten/' : 'en/work/'}">${esc(
+      <a class="btn btn--primary" href="${ctx.base}${lang === 'de' ? 'arbeiten/' : 'en/work/'}">${PLAY}${esc(
     lang === 'de' ? 'Arbeiten ansehen' : 'See the work'
-  )} ${ARROW}</a>
-      <a class="btn" href="${ctx.base}${lang === 'de' ? 'kontakt/' : 'en/contact/'}">${esc(t.contact)}</a>
+  )}</a>
+      <a class="btn" href="${ctx.base}${lang === 'de' ? 'kontakt/' : 'en/contact/'}">${esc(t.contact)} ${ARROW}</a>
     </div>
   </div>
   <div class="hero__foot wrap">
@@ -534,7 +585,7 @@ export function renderHome(ctx, lang, item, paths) {
   <div class="wrap">
     ${sectionHead(slots.werkstatt_eyebrow || (lang === 'de' ? 'Werkstatt' : 'Workbench'), slots.werkstatt_titel || (lang === 'de' ? 'Aktuell in Arbeit' : 'In progress'))}
     <div class="split split--reverse">
-      <div class="prose">${md(slots.werkstatt, ctx)}</div>
+      <div class="prose werk">${md(slots.werkstatt, ctx)}</div>
     </div>
   </div>
 </section>`
@@ -542,14 +593,12 @@ export function renderHome(ctx, lang, item, paths) {
 
   const cta = `<section class="cta">
   <div class="wrap cta__in">
-    <div>
-      <p class="eyebrow">${esc(t.contact)}</p>
-      <h2 class="cta__t">${headline(slots.cta_titel || (lang === 'de' ? 'Reden wir.' : "Let's talk."))}</h2>
-    </div>
-    <div class="cta__r">
-      ${slots.cta_text ? `<p class="cta__p">${esc(slots.cta_text)}</p>` : ''}
-      <a class="btn btn--primary" href="${ctx.base}${lang === 'de' ? 'kontakt/' : 'en/contact/'}">${esc(t.contactCta)} ${ARROW}</a>
-    </div>
+    <p class="eyebrow">${esc(t.contact)}</p>
+    <h2 class="cta__t">${headline(slots.cta_titel || (lang === 'de' ? 'Reden wir.' : "Let's talk."))}</h2>
+    ${slots.cta_text ? `<p class="cta__p">${esc(slots.cta_text)}</p>` : ''}
+    <a class="btn btn--primary btn--lg" href="${ctx.base}${lang === 'de' ? 'kontakt/' : 'en/contact/'}">${esc(
+    t.contactCta
+  )} ${ARROW}</a>
   </div>
 </section>`
 

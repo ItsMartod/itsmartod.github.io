@@ -31,9 +31,10 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -149,6 +150,8 @@ button {
 
 .prose h2,
 .prose h3 {
+  font-family: var(--font);
+  font-weight: 600;
   text-transform: none;
   letter-spacing: -0.015em;
   color: var(--text);
@@ -237,6 +240,8 @@ button {
 }
 
 .prose--legal h2 {
+  font-family: var(--font);
+  font-weight: 600;
   font-size: 1.05rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;

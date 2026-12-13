@@ -53,7 +53,19 @@ if (nav && ink && navItems.length) {
   place(activeItem)
 }
 
+/* ---------------------------------------------------------------- */
+/* header state                                                      */
+/* ---------------------------------------------------------------- */
+
+const hdr = $('[data-hdr]')
+if (hdr) {
+  const sync = () => hdr.classList.toggle('is-stuck', window.scrollY > 8)
+  sync()
+  window.addEventListener('scroll', sync, { passive: true })
+}
+
 const burger = $('.burger')
+
 if (burger) {
   const close = () => {
     document.body.classList.remove('nav-open')
