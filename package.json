@@ -1,0 +1,27 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Portfolio — Video- und Bildbearbeitung für Emergency Hamburg",
+  "scripts": {
+    "content": "node scripts/build-content.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "npm run content && npm run dev"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^12.0.2",
+    "sharp": "^0.33.4"
+  },
+  "devDependencies": {
+    "chokidar": "^3.6.0",
+    "vite": "^5.4.0"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true,
+    "sharp@0.33.5": true
+  }
+}
