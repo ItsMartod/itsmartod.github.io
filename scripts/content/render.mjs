@@ -57,6 +57,10 @@ const T = {
     hintBody:
       'Ich bin nicht Teil von Elbside Studios und arbeite nicht für sie. Emergency Hamburg ist ein Spiel von Elbside Studios — alle Rechte daran liegen bei ihnen. Diese Seite ist mein privates Hobby: kostenlos, unbezahlt, ohne Auftrag und ohne offizielle Verbindung. Wenn hier etwas offiziell aussieht, ist das nicht beabsichtigt.',
     hintNote: 'Fan-Projekt · unbezahlt · keine Verbindung zu Elbside Studios',
+    hintMeta: [
+      ['Vorbild', 'Das Design ist an den offiziellen Emergency-Hamburg-Auftritt von Elbside Studios angelehnt.'],
+      ['Umsetzung', 'Diese Seite entstand mit Hilfe von KI.'],
+    ],
     types: { video: 'Video', thumbnail: 'Thumbnail', bearbeitung: 'Bildbearbeitung', sonstiges: 'Sonstiges' },
     openVideo: 'Video abspielen',
     baHint: 'Ziehen zum Vergleichen',
@@ -107,6 +111,10 @@ const T = {
     hintBody:
       'I am not part of Elbside Studios and I do not work for them. Emergency Hamburg is a game by Elbside Studios — all rights to it stay with them. This site is my private hobby: free, unpaid, no commission, no official connection. If anything here looks official, that is not intended.',
     hintNote: 'Fan project · unpaid · not affiliated with Elbside Studios',
+    hintMeta: [
+      ['Design', 'Inspired by the official Emergency Hamburg site by Elbside Studios.'],
+      ['Build', 'This site was made with help from AI.'],
+    ],
     types: { video: 'Video', thumbnail: 'Thumbnail', bearbeitung: 'Image editing', sonstiges: 'Other' },
     openVideo: 'Play video',
     baHint: 'Drag to compare',
@@ -330,7 +338,19 @@ function hintBand(ctx, lang) {
         <h2 class="hint__t" id="hint-title">${headline(t.hintTitle)}</h2>
         <p class="hint__note">${esc(t.hintNote)}</p>
       </div>
-      <p class="hint__p">${esc(t.hintBody)}</p>
+      <div class="hint__r">
+        <p class="hint__p">${esc(t.hintBody)}</p>
+        ${
+          t.hintMeta?.length
+            ? `<dl class="hint__meta">${t.hintMeta
+                .map(
+                  ([k, v]) =>
+                    `<div class="hint__meta-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`
+                )
+                .join('')}</dl>`
+            : ''
+        }
+      </div>
     </div>
   </div>
 </section>`
