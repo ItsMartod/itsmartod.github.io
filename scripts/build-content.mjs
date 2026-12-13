@@ -17,7 +17,6 @@ const ROUTES = {
   works: { de: 'arbeiten/', en: 'en/work/' },
   about: { de: 'ueber-mich/', en: 'en/about/' },
   contact: { de: 'kontakt/', en: 'en/contact/' },
-  imprint: { de: 'impressum/', en: 'en/imprint/' },
   privacy: { de: 'datenschutz/', en: 'en/privacy/' },
 }
 
@@ -140,8 +139,11 @@ function buildSite(notes) {
     tagline: bi(d, 'tagline'),
     rolle: bi(d, 'rolle'),
     standort: bi(d, 'standort'),
-    verfuegbar: bi(d, 'verfuegbar'),
-    schwerpunkte: toArray(d.schwerpunkte).map(String),
+    kosten: bi(d, 'kosten'),
+    schwerpunkte: {
+      de: toArray(d.schwerpunkte_de ?? d.schwerpunkte).map(String),
+      en: toArray(d.schwerpunkte_en ?? d.schwerpunkte_de ?? d.schwerpunkte).map(String),
+    },
     email: d.email ? String(d.email) : '',
     discord: d.discord ? String(d.discord) : '',
     youtube: d.youtube ? String(d.youtube) : '',
@@ -226,13 +228,6 @@ async function build() {
       written
     )
 
-    const imprint = safePage('impressum')
-    await writeFile(
-      lang === 'de' ? 'impressum/index.html' : 'en/imprint/index.html',
-      renderLegal(ctx, lang, imprint, pathsFor('imprint'), ''),
-      written
-    )
-
     const privacy = safePage('datenschutz')
     await writeFile(
       lang === 'de' ? 'datenschutz/index.html' : 'en/privacy/index.html',
@@ -271,11 +266,23 @@ async function build() {
   } catch {}
   const current = new Set(written.map((w) => w.replace(/\\/g, '/')))
   for (const old of previous) {
-    if (!current.has(old)) await fs.rm(path.join(ROOT, old), { force: true })
+    if (!current.has(old)) {
+      await fs.rm(path.join(ROOT, old), { force: true })
+      // drop the directory too, if it just became empty
+      let dir = path.dirname(path.join(ROOT, old))
+      while (dir !== ROOT) {
+        try {
+          await fs.rmdir(dir)
+        } catch {
+          break
+        }
+        dir = path.dirname(dir)
+      }
+    }
   }
   await fs.writeFile(manifestPath, JSON.stringify([...current].sort(), null, 2), 'utf8')
 
-  const missingPages = ['start', 'ueber', 'kontakt', 'impressum', 'datenschutz'].filter((k) => !pageItem(notes, k))
+  const missingPages = ['start', 'ueber', 'kontakt', 'datenschutz'].filter((k) => !pageItem(notes, k))
   if (missingPages.length) log(`  ! fehlende Seiten in der Vault: ${missingPages.join(', ')}`)
   if (mediaInfo.missing.length) log(`  ! fehlende Dateien: ${mediaInfo.missing.join(', ')}`)
   const noEn = works.filter((w) => w.lead.en === w.lead.de && w.body.en === w.body.de)

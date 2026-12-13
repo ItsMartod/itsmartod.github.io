@@ -5,6 +5,54 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)]
 /* navigation                                                        */
 /* ---------------------------------------------------------------- */
 
+const nav = $('#site-nav')
+const ink = nav?.querySelector('.nav__ink')
+const navItems = nav ? [...nav.querySelectorAll('.nav__a')] : []
+const activeItem = navItems.find((a) => a.getAttribute('aria-current') === 'page')
+
+if (nav && ink && navItems.length) {
+  let current = activeItem || null
+
+  const place = (el) => {
+    if (!el) {
+      ink.style.width = '0px'
+      ink.style.opacity = '0'
+      return
+    }
+    ink.style.width = `${el.offsetWidth}px`
+    ink.style.transform = `translateX(${el.offsetLeft}px)`
+    ink.style.opacity = '1'
+  }
+
+  const goTo = (el) => {
+    current = el
+    place(el)
+  }
+
+  navItems.forEach((item) => {
+    item.addEventListener('mouseenter', () => goTo(item))
+    item.addEventListener('focus', () => goTo(item))
+  })
+
+  nav.addEventListener('mouseleave', () => {
+    current = activeItem || null
+    place(activeItem)
+  })
+
+  nav.addEventListener('focusout', (e) => {
+    if (!nav.contains(e.relatedTarget)) {
+      current = activeItem || null
+      place(activeItem)
+    }
+  })
+
+  window.addEventListener('resize', () => place(current))
+
+  // fonts shift widths after load
+  document.fonts?.ready.then(() => place(current))
+  place(activeItem)
+}
+
 const burger = $('.burger')
 if (burger) {
   const close = () => {

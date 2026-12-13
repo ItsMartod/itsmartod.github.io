@@ -37,10 +37,9 @@ const T = {
     duration: 'Dauer',
     copy: 'Kopieren',
     copied: 'Kopiert',
-    legal: 'Impressum',
     privacy: 'Datenschutz',
     contact: 'Kontakt',
-    contactCta: 'Kontakt aufnehmen',
+    contactCta: 'Schreib mir auf Discord',
     emptyTitle: 'Noch nichts veröffentlicht',
     emptyText: 'Die erste Auswahl ist in Produktion. Neue Stücke erscheinen hier, sobald sie fertig sind.',
     emptyCta: 'Fragen oder ein Projekt im Sinn?',
@@ -50,6 +49,7 @@ const T = {
     allWorksTitle: 'Alles, was fertig ist',
     index: 'Index',
     schwerpunkte: 'Schwerpunkte',
+    kosten: 'Kosten',
     verfuegbar: 'Verfügbar für',
     standort: 'Standort',
     note: 'Emergency Hamburg ist ein Spiel von Elbside Studios. Diese Seite ist ein unabhängiges Portfolio und steht in keiner offiziellen Verbindung zu Elbside Studios.',
@@ -83,10 +83,9 @@ const T = {
     duration: 'Runtime',
     copy: 'Copy',
     copied: 'Copied',
-    legal: 'Imprint',
     privacy: 'Privacy',
     contact: 'Contact',
-    contactCta: 'Get in touch',
+    contactCta: 'Message me on Discord',
     emptyTitle: 'Nothing published yet',
     emptyText: 'The first selection is in production. New pieces land here as soon as they are done.',
     emptyCta: 'Questions, or a project in mind?',
@@ -96,6 +95,7 @@ const T = {
     allWorksTitle: 'Everything that is finished',
     index: 'Index',
     schwerpunkte: 'Focus',
+    kosten: 'Cost',
     verfuegbar: 'Available for',
     standort: 'Based in',
     note: 'Emergency Hamburg is a game by Elbside Studios. This is an independent portfolio and is not affiliated with Elbside Studios.',
@@ -280,6 +280,7 @@ function header(ctx, lang, paths, navKey) {
       <span class="brand__name">${esc(ctx.site.name)}</span>
     </a>
     <nav class="nav" id="site-nav" aria-label="${esc(t.menu)}">
+      <span class="nav__ink" aria-hidden="true"></span>
       ${['home', 'works', 'about', 'contact']
         .map((key) => {
           const m = {
@@ -353,7 +354,6 @@ function footer(ctx, lang) {
     <div class="ftr__bot">
       <span>© ${y} ${esc(ctx.site.name)}</span>
       <span class="ftr__legal">
-        <a href="${ctx.base}${lang === 'de' ? 'impressum/' : 'en/imprint/'}">${esc(t.legal)}</a>
         <a href="${ctx.base}${lang === 'de' ? 'datenschutz/' : 'en/privacy/'}">${esc(t.privacy)}</a>
       </span>
       <span class="ftr__note">${esc(t.note)}</span>
@@ -470,9 +470,9 @@ export function renderHome(ctx, lang, item, paths) {
   const showcase = featured.length ? featured : ctx.works.slice(0, 6)
 
   const facts = [
+    ctx.site.kosten ? [t.kosten, ctx.site.kosten[lang]] : null,
     ctx.site.standort ? [t.standort, ctx.site.standort[lang]] : null,
-    ctx.site.schwerpunkte && ctx.site.schwerpunkte.length ? [t.schwerpunkte, ctx.site.schwerpunkte.join(' · ')] : null,
-    ctx.site.verfuegbar ? [t.verfuegbar, ctx.site.verfuegbar[lang]] : null,
+    ctx.site.schwerpunkte && ctx.site.schwerpunkte[lang] && ctx.site.schwerpunkte[lang].length ? [t.schwerpunkte, ctx.site.schwerpunkte[lang].join(' · ')] : null,
   ].filter(Boolean)
 
   const intro = `<section class="sec" id="profil">
