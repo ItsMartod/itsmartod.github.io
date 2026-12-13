@@ -52,7 +52,11 @@ const T = {
     kosten: 'Kosten',
     verfuegbar: 'Verfügbar für',
     standort: 'Standort',
-    note: 'Emergency Hamburg ist ein Spiel von Elbside Studios. Diese Seite ist ein unabhängiges Portfolio und steht in keiner offiziellen Verbindung zu Elbside Studios.',
+    hintEyebrow: 'Hinweis',
+    hintTitle: 'Kein Studio.\n**Nur Hobby.**',
+    hintBody:
+      'Ich bin nicht Teil von Elbside Studios und arbeite nicht für sie. Emergency Hamburg ist ein Spiel von Elbside Studios — alle Rechte daran liegen bei ihnen. Diese Seite ist mein privates Hobby: kostenlos, unbezahlt, ohne Auftrag und ohne offizielle Verbindung. Wenn hier etwas offiziell aussieht, ist das nicht beabsichtigt.',
+    hintNote: 'Fan-Projekt · unbezahlt · keine Verbindung zu Elbside Studios',
     types: { video: 'Video', thumbnail: 'Thumbnail', bearbeitung: 'Bildbearbeitung', sonstiges: 'Sonstiges' },
     openVideo: 'Video abspielen',
     baHint: 'Ziehen zum Vergleichen',
@@ -98,7 +102,11 @@ const T = {
     kosten: 'Cost',
     verfuegbar: 'Available for',
     standort: 'Based in',
-    note: 'Emergency Hamburg is a game by Elbside Studios. This is an independent portfolio and is not affiliated with Elbside Studios.',
+    hintEyebrow: 'Notice',
+    hintTitle: 'Not a studio.\n**Just a hobby.**',
+    hintBody:
+      'I am not part of Elbside Studios and I do not work for them. Emergency Hamburg is a game by Elbside Studios — all rights to it stay with them. This site is my private hobby: free, unpaid, no commission, no official connection. If anything here looks official, that is not intended.',
+    hintNote: 'Fan project · unpaid · not affiliated with Elbside Studios',
     types: { video: 'Video', thumbnail: 'Thumbnail', bearbeitung: 'Image editing', sonstiges: 'Other' },
     openVideo: 'Play video',
     baHint: 'Drag to compare',
@@ -311,6 +319,23 @@ function header(ctx, lang, paths, navKey) {
 </header>`
 }
 
+function hintBand(ctx, lang) {
+  const t = T[lang]
+  if (!t.hintBody) return ''
+  return `<section class="hint" aria-labelledby="hint-title">
+  <div class="wrap">
+    <div class="hint__box">
+      <div class="hint__l">
+        <p class="eyebrow">${esc(t.hintEyebrow)}</p>
+        <h2 class="hint__t" id="hint-title">${headline(t.hintTitle)}</h2>
+        <p class="hint__note">${esc(t.hintNote)}</p>
+      </div>
+      <p class="hint__p">${esc(t.hintBody)}</p>
+    </div>
+  </div>
+</section>`
+}
+
 function footer(ctx, lang) {
   const t = T[lang]
   const y = new Date().getFullYear()
@@ -358,7 +383,6 @@ function footer(ctx, lang) {
       <span class="ftr__legal">
         <a href="${ctx.base}${lang === 'de' ? 'datenschutz/' : 'en/privacy/'}">${esc(t.privacy)}</a>
       </span>
-      <span class="ftr__note">${esc(t.note)}</span>
     </div>
   </div>
 </footer>`
@@ -406,6 +430,7 @@ ${header(ctx, lang, paths, navKey)}
 <main id="main">
 ${body}
 </main>
+${hintBand(ctx, lang)}
 ${footer(ctx, lang)}
 <script type="module" src="/src/js/main.js"></script>
 </body>
