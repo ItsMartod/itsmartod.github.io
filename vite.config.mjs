@@ -53,8 +53,10 @@ function alternateLinks() {
 }
 
 /**
- * Anchor URLs are written root-relative by the content builder. Vite does
- * not rebase <a href>, so a sub-path deploy would lose the prefix.
+ * Anchor and media URLs are written root-relative by the content builder.
+ * Vite rebases the `<img src>` values it recognizes itself, but not
+ * `<a href>`, `srcset` lists or the gallery download links — a sub-path
+ * deploy would lose the prefix on those.
  */
 function rootLinks() {
   return {
@@ -63,9 +65,24 @@ function rootLinks() {
       order: 'post',
       handler(html) {
         if (base === '/') return html
-        return html
-          .replace(/(<a\b[^>]*\bhref=")\/(?!\/)/g, `$1${base}`)
-          .replace(/(<meta\b[^>]*property="og:image"[^>]*content=")\/(?!\/)/g, `$1${base}`)
+        return (
+          html
+            .replace(/(<a\b[^>]*?\bhref=")\/(?!\/)/g, `$1${base}`)
+            .replace(/(\bdata-download=")\/(?!\/)/g, `$1${base}`)
+            .replace(/(<meta\b[^>]*property="og:image"[^>]*content=")\/(?!\/)/g, `$1${base}`)
+            // srcset is a list: "/a.webp 900w, /b.webp 1920w"
+            .replace(/(\bsrcset=")([^"]*)"/g, (full, attr, list) => {
+              const rebased = list
+                .split(',')
+                .map((part) => {
+                  const bits = part.trim().split(/\s+/)
+                  if (bits[0]?.startsWith('/') && !bits[0].startsWith('//')) bits[0] = base + bits[0].slice(1)
+                  return bits.join(' ')
+                })
+                .join(', ')
+              return `${attr}${rebased}"`
+            })
+        )
       },
     },
   }

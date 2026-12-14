@@ -11,120 +11,121 @@ const ARROW =
   '<svg class="i" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h12.5M9 3.2 13.8 8 9 12.8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
 const CHEVRON =
   '<svg class="i" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
-const PLAY =
-  '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
-const CLOSE =
-  '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+const DOWNLOAD =
+  '<svg class="i" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.8v8.4M4.6 7 8 10.4 11.4 7M2.5 13.4h11" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
+const EXPAND =
+  '<svg class="i" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
 
 const T = {
   de: {
-    nav: { home: 'Start', works: 'Arbeiten', about: 'Über mich', contact: 'Kontakt' },
+    nav: { home: 'Start', gallery: 'Galerie', about: 'Über mich', contact: 'Kontakt' },
     skip: 'Zum Inhalt springen',
     menu: 'Menü',
     close: 'Schließen',
     language: 'Sprache',
     scroll: 'Scrollen',
     view: 'Ansehen',
-    allWorks: 'Alle Arbeiten',
-    back: 'Zurück zur Übersicht',
-    prev: 'Vorherige',
-    next: 'Nächste',
-    filterAll: 'Alle',
-    year: 'Jahr',
-    type: 'Typ',
-    tools: 'Werkzeug',
-    client: 'Auftrag',
-    duration: 'Dauer',
-    copy: 'Kopieren',
-    copied: 'Kopiert',
-    privacy: 'Datenschutz',
+    index: 'Index',
     contact: 'Kontakt',
     contactCta: 'Schreib mir auf Discord',
-    emptyTitle: 'Noch nichts veröffentlicht',
-    emptyText: 'Die erste Auswahl ist in Produktion. Neue Stücke erscheinen hier, sobald sie fertig sind.',
-    emptyCta: 'Fragen oder ein Projekt im Sinn?',
-    worksEyebrow: 'Auswahl',
-    worksTitle: 'Arbeiten',
-    allWorksEyebrow: 'Archiv',
-    allWorksTitle: 'Alles, was fertig ist',
-    index: 'Index',
-    schwerpunkte: 'Schwerpunkte',
+    galleryCta: 'Zur Galerie',
+    privacy: 'Datenschutz',
+    copy: 'Kopieren',
+    copied: 'Kopiert',
+    rolle: 'Rolle',
+    standort: 'Standort',
     kosten: 'Kosten',
     verfuegbar: 'Verfügbar für',
-    standort: 'Standort',
-    hintEyebrow: 'Hinweis',
-    hintTitle: 'Kein Studio.\n**Nur Hobby.**',
-    hintBody:
-      'Ich bin nicht Teil von Elbside Studios und arbeite nicht für sie. Emergency Hamburg ist ein Spiel von Elbside Studios — alle Rechte daran liegen bei ihnen. Diese Seite ist mein privates Hobby: kostenlos, unbezahlt, ohne Auftrag und ohne offizielle Verbindung. Wenn hier etwas offiziell aussieht, ist das nicht beabsichtigt.',
-    hintNote: 'Fan-Projekt · unbezahlt · keine Verbindung zu Elbside Studios',
-    hintMeta: [
-      ['Vorbild', 'Das Design ist an den offiziellen Emergency-Hamburg-Auftritt von Elbside Studios angelehnt.'],
-      ['Umsetzung', 'Diese Seite entstand mit Hilfe von KI.'],
-    ],
-    types: { video: 'Video', thumbnail: 'Thumbnail', bearbeitung: 'Bildbearbeitung', sonstiges: 'Sonstiges' },
-    openVideo: 'Video abspielen',
-    baHint: 'Ziehen zum Vergleichen',
-    before: 'Vorher',
-    after: 'Nachher',
+    sprachen: 'Sprachen',
+    werkzeug: 'Werkzeug',
+    erfahrung: 'Erfahrung',
+    schwerpunkte: 'Schwerpunkte',
+    fanNote: 'Fan-Projekt · unbezahlt',
+    wasEyebrow: 'Schwerpunkte',
+    wasTitel: 'Was ich mache',
+    wasFallback:
+      '- **Videoschnitt** — Material sichten, auf Musik schneiden, Farbe und Ton so, dass es zusammenpasst.\n- **Bildbearbeitung** — Screenshots aufräumen, Licht setzen, Kontraste, Details.\n- **Thumbnails** — Titelbilder, die auch klein noch lesbar sind.',
+    galEyebrow: 'Galerie',
+    galTitel: 'Bilder',
+    galLead: 'Screenshots, Bearbeitungen und Ausschnitte aus Emergency Hamburg. Alles kostenlos herunterladbar.',
+    galEmptyTitel: 'Noch keine Bilder',
+    galEmptyText: 'Sobald Bilder im Ordner „Galerie“ liegen, erscheinen sie hier — ohne weitere Einstellung.',
+    galHint: 'Klick zum Vergrößern',
+    galNote: 'Alles kostenlos. Kein Konto, keine Anmeldung, keine Bedingungen.',
+    download: 'Herunterladen',
+    countOne: 'Bild',
+    countMany: 'Bilder',
+    legalTitle: 'Rechtliches',
+    rights:
+      'Emergency Hamburg ist ein Spiel von Elbside Studios. Alle Rechte an Spiel, Name und Inhalten liegen bei Elbside Studios. Diese Seite ist ein privates Fan-Projekt: unbezahlt, ohne Auftrag und ohne offizielle Verbindung.',
+    downloadsNote:
+      'Alle Bilder auf dieser Seite sind kostenlos herunterladbar und dürfen für eigene Projekte genutzt werden. Die Rechte am Spiel selbst bleiben bei Elbside Studios.',
+    madeWith:
+      'Das Design ist an den offiziellen Emergency-Hamburg-Auftritt von Elbside Studios angelehnt. Diese Seite wurde mit Hilfe von KI gebaut.',
+    copyright: '© {year} {name}. Alle Rechte vorbehalten.',
     notFoundTitle: 'Seite nicht gefunden',
     notFoundText: 'Diese Adresse gibt es nicht. Zurück zur Startseite.',
     pageNotFound: 'Nicht gefunden',
-    copyLabel: 'Kontakt kopieren',
   },
   en: {
-    nav: { home: 'Home', works: 'Work', about: 'About', contact: 'Contact' },
+    nav: { home: 'Home', gallery: 'Gallery', about: 'About', contact: 'Contact' },
     skip: 'Skip to content',
     menu: 'Menu',
     close: 'Close',
     language: 'Language',
     scroll: 'Scroll',
     view: 'View',
-    allWorks: 'All work',
-    back: 'Back to overview',
-    prev: 'Previous',
-    next: 'Next',
-    filterAll: 'All',
-    year: 'Year',
-    type: 'Type',
-    tools: 'Tools',
-    client: 'Client',
-    duration: 'Runtime',
-    copy: 'Copy',
-    copied: 'Copied',
-    privacy: 'Privacy',
+    index: 'Index',
     contact: 'Contact',
     contactCta: 'Message me on Discord',
-    emptyTitle: 'Nothing published yet',
-    emptyText: 'The first selection is in production. New pieces land here as soon as they are done.',
-    emptyCta: 'Questions, or a project in mind?',
-    worksEyebrow: 'Selection',
-    worksTitle: 'Work',
-    allWorksEyebrow: 'Archive',
-    allWorksTitle: 'Everything that is finished',
-    index: 'Index',
-    schwerpunkte: 'Focus',
+    galleryCta: 'Open the gallery',
+    privacy: 'Privacy',
+    copy: 'Copy',
+    copied: 'Copied',
+    rolle: 'Role',
+    standort: 'Based in',
     kosten: 'Cost',
     verfuegbar: 'Available for',
-    standort: 'Based in',
-    hintEyebrow: 'Notice',
-    hintTitle: 'Not a studio.\n**Just a hobby.**',
-    hintBody:
-      'I am not part of Elbside Studios and I do not work for them. Emergency Hamburg is a game by Elbside Studios — all rights to it stay with them. This site is my private hobby: free, unpaid, no commission, no official connection. If anything here looks official, that is not intended.',
-    hintNote: 'Fan project · unpaid · not affiliated with Elbside Studios',
-    hintMeta: [
-      ['Design', 'Inspired by the official Emergency Hamburg site by Elbside Studios.'],
-      ['Build', 'This site was made with help from AI.'],
-    ],
-    types: { video: 'Video', thumbnail: 'Thumbnail', bearbeitung: 'Image editing', sonstiges: 'Other' },
-    openVideo: 'Play video',
-    baHint: 'Drag to compare',
-    before: 'Before',
-    after: 'After',
+    sprachen: 'Languages',
+    werkzeug: 'Tools',
+    erfahrung: 'Experience',
+    schwerpunkte: 'Focus',
+    fanNote: 'Fan project · unpaid',
+    wasEyebrow: 'Focus',
+    wasTitel: 'What I do',
+    wasFallback:
+      '- **Video editing** — watch the footage, cut to music, colour and sound so it holds together.\n- **Image work** — clean up screenshots, set light, contrast, detail.\n- **Thumbnails** — title images that still read at small size.',
+    galEyebrow: 'Gallery',
+    galTitel: 'Images',
+    galLead: 'Screenshots, edits and crops from Emergency Hamburg. Everything free to download.',
+    galEmptyTitel: 'No images yet',
+    galEmptyText: 'As soon as images sit in the “Galerie” folder they show up here — no other setting.',
+    galHint: 'Click to enlarge',
+    galNote: 'All free. No account, no sign-up, no conditions.',
+    download: 'Download',
+    countOne: 'image',
+    countMany: 'images',
+    legalTitle: 'Legal',
+    rights:
+      'Emergency Hamburg is a game by Elbside Studios. All rights to the game, its name and its content remain with Elbside Studios. This site is a private fan project: unpaid, uncommissioned and without any official connection.',
+    downloadsNote:
+      'Every image on this site can be downloaded for free and used in your own projects. Rights to the game itself stay with Elbside Studios.',
+    madeWith:
+      'The design is inspired by the official Emergency Hamburg site by Elbside Studios. This page was built with help from AI.',
+    copyright: '© {year} {name}. All rights reserved.',
     notFoundTitle: 'Page not found',
     notFoundText: 'That address does not exist. Back to the start page.',
     pageNotFound: 'Not found',
-    copyLabel: 'Copy contact',
   },
+}
+
+/** `**WORD**` -> accent span. */
+function inline(text = '') {
+  return esc(text).replace(/\*\*(.+?)\*\*/g, '<em>$1</em>')
+}
+
+function headline(text) {
+  return inline(text).replace(/\n/g, '<br>')
 }
 
 /** Markdown -> HTML, resolving vault wiki-embeds to copied media. */
@@ -143,11 +144,6 @@ function md(text, ctx) {
   return marked.parse(prepared)
 }
 
-/** `**WORD**` becomes the accent span used in big headings. */
-function headline(text) {
-  return esc(text || '').replace(/\*\*(.+?)\*\*/g, '<em>$1</em>').replace(/\n/g, '<br>')
-}
-
 function assetOf(ctx, name) {
   if (!name) return null
   return ctx.media.get(String(name).trim().toLowerCase()) || null
@@ -157,8 +153,8 @@ function imgTag(ctx, asset, { alt = '', size = 'large', sizes = '100vw', eager =
   if (!asset) return ''
   const src = `${ctx.base}media/${asset[size] || asset.large}`
   const set =
-    asset.kind === 'image' && asset.small !== asset.large
-      ? ` srcset="${ctx.base}media/${asset.small} 900w, ${ctx.base}media/${asset.large} ${asset.width}w"`
+    asset.kind === 'image' && asset.small !== asset.large && asset.smallWidth && asset.width
+      ? ` srcset="${ctx.base}media/${asset.small} ${asset.smallWidth}w, ${ctx.base}media/${asset.large} ${asset.width}w"`
       : ''
   const dims = asset.width ? ` width="${asset.width}" height="${asset.height}"` : ''
   return `<img src="${src}"${set}${dims} sizes="${sizes}" alt="${esc(alt)}" class="${className}" ${
@@ -166,151 +162,34 @@ function imgTag(ctx, asset, { alt = '', size = 'large', sizes = '100vw', eager =
   } decoding="async">`
 }
 
-function youtubeId(url) {
-  if (!url) return null
-  const m = String(url).match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{6,})/)
-  return m ? m[1] : null
-}
-
-function typeLabel(work, lang) {
-  return T[lang].types[work.typ] || work.typ
-}
-
-function card(ctx, work, lang, index, wide = false) {
-  const t = T[lang]
-  const cover = assetOf(ctx, work.cover)
-  const media = cover
-    ? `<div class="card__media">${imgTag(ctx, cover, {
-        alt: work.title[lang],
-        size: 'small',
-        sizes: '(max-width: 720px) 100vw, 50vw',
-        className: 'card__img',
-      })}<span class="card__tag">${esc(typeLabel(work, lang))}</span></div>`
-    : `<div class="card__media card__media--ph"><span class="ph__n">${String(index + 1).padStart(2, '0')}</span><span class="ph__t">${esc(
-        typeLabel(work, lang)
-      )}</span></div>`
-
-  return `<article class="card${wide ? ' card--wide' : ''}" data-type="${esc(work.typ)}">
-  <a class="card__hit" href="${ctx.base}${work.paths[lang]}" aria-label="${esc(work.title[lang])}">
-    ${media}
-    <div class="card__body">
-      <div class="card__top">
-        <h3 class="card__title"><span class="card__n">${String(index + 1).padStart(2, '0')}</span>${esc(
-    work.title[lang]
-  )}</h3>
-        <span class="card__year">${esc(work.jahr || '')}</span>
-      </div>
-      ${work.tools ? `<p class="card__meta">${esc(work.tools)}</p>` : ''}
-      <span class="card__link">${esc(t.view)} ${ARROW}</span>
-    </div>
-  </a>
-</article>`
-}
-
-function placeholderBlock(text) {
-  return `<div class="ph ph--block"><span class="ph__t">${esc(text)}</span></div>`
-}
-
-function beforeAfter(ctx, work, lang) {
-  const t = T[lang]
-  const before = assetOf(ctx, work.before)
-  const after = assetOf(ctx, work.after)
-  if (!before || !after) return ''
-  return `<div class="ba" data-ba>
-  <div class="ba__frame">
-    ${imgTag(ctx, after, { alt: `${work.title[lang]} — ${t.after}`, className: 'ba__img' })}
-    <div class="ba__clip">
-      ${imgTag(ctx, before, { alt: `${work.title[lang]} — ${t.before}`, className: 'ba__img' })}
-    </div>
-    <span class="ba__label ba__label--l">${esc(t.before)}</span>
-    <span class="ba__label ba__label--r">${esc(t.after)}</span>
-    <span class="ba__line" aria-hidden="true"></span>
-    <input class="ba__range" type="range" min="0" max="100" value="50" step="0.5" aria-label="${esc(t.baHint)}">
-  </div>
-</div>`
-}
-
-function videoBlock(ctx, work, lang) {
-  const t = T[lang]
-  const cover = assetOf(ctx, work.cover)
-  const yt = youtubeId(work.video)
-  const poster = cover ? imgTag(ctx, cover, { alt: '', className: 'facade__poster' }) : ''
-
-  if (yt) {
-    return `<div class="facade" data-video="${esc(yt)}" data-title="${esc(work.title[lang])}">
-  ${poster}
-  <span class="facade__scrim"></span>
-  <button class="facade__btn" type="button" aria-label="${esc(t.openVideo)}">${PLAY}</button>
-  <span class="facade__label">${esc(t.openVideo)}</span>
-</div>`
-  }
-  if (work.video && /\.(mp4|webm)(\?|$)/i.test(work.video)) {
-    const asset = assetOf(ctx, work.video.split('/').pop())
-    const src = asset ? `${ctx.base}media/${asset.large}` : work.video
-    return `<div class="facade facade--file">
-  <video controls preload="none" playsinline poster="${cover ? `${ctx.base}media/${cover.large}` : ''}">
-    <source src="${esc(src)}" type="video/mp4">
-  </video>
-</div>`
-  }
-  return ''
-}
-
-function galleryBlock(ctx, work, lang) {
-  if (!work.gallery.length) return ''
-  const items = work.gallery
-    .map((name) => assetOf(ctx, name))
-    .filter(Boolean)
-    .map(
-      (asset, i) =>
-        `<a class="gal__item" href="${ctx.base}media/${asset.large}" data-lightbox data-caption="${esc(
-          work.title[lang]
-        )} — ${i + 1}">${imgTag(ctx, asset, {
-          alt: `${work.title[lang]} — ${i + 1}`,
-          size: 'small',
-          sizes: '(max-width: 720px) 100vw, 33vw',
-        })}</a>`
-    )
-    .join('')
-  return `<div class="gal">${items}</div>`
-}
-
-function workMedia(ctx, work, lang) {
-  const parts = []
-  if (work.before && work.after) parts.push(beforeAfter(ctx, work, lang))
-  if (work.video) parts.push(videoBlock(ctx, work, lang))
-  if (work.gallery.length) parts.push(galleryBlock(ctx, work, lang))
-  if (!parts.length && work.cover) {
-    const cover = assetOf(ctx, work.cover)
-    parts.push(`<figure class="fig fig--hero">${imgTag(ctx, cover, { alt: work.title[lang], sizes: '100vw', eager: true })}</figure>`)
-  }
-  if (!parts.length) parts.push(placeholderBlock(typeLabel(work, lang)))
-  return parts.filter(Boolean).join('\n')
-}
+/* ------------------------------------------------------------------ */
+/* shell                                                               */
+/* ------------------------------------------------------------------ */
 
 function header(ctx, lang, paths, navKey) {
   const t = T[lang]
   const initial = (ctx.site.initial || ctx.site.name || 'P').slice(0, 2).toUpperCase()
+  const links = {
+    home: lang === 'de' ? '' : 'en/',
+    gallery: lang === 'de' ? 'galerie/' : 'en/gallery/',
+    about: lang === 'de' ? 'ueber-mich/' : 'en/about/',
+    contact: lang === 'de' ? 'kontakt/' : 'en/contact/',
+  }
   return `<header class="hdr" data-hdr>
   <div class="wrap hdr__in">
-    <a class="brand" href="${ctx.base}${lang === 'de' ? '' : 'en/'}">
+    <a class="brand" href="${ctx.base}${links.home}">
       <span class="brand__mark">${esc(initial)}</span>
       <span class="brand__name">${esc(ctx.site.name)}</span>
     </a>
     <nav class="nav" id="site-nav" aria-label="${esc(t.menu)}">
       <span class="nav__ink" aria-hidden="true"></span>
-      ${['home', 'works', 'about', 'contact']
-        .map((key) => {
-          const m = {
-            home: lang === 'de' ? '' : 'en/',
-            works: lang === 'de' ? 'arbeiten/' : 'en/work/',
-            about: lang === 'de' ? 'ueber-mich/' : 'en/about/',
-            contact: lang === 'de' ? 'kontakt/' : 'en/contact/',
-          }
-          return `<a class="nav__a" href="${ctx.base}${m[key]}"${navKey === key ? ' aria-current="page"' : ''}>${esc(
-            t.nav[key]
-          )}</a>`
-        })
+      ${['home', 'gallery', 'about', 'contact']
+        .map(
+          (key) =>
+            `<a class="nav__a" href="${ctx.base}${links[key]}"${navKey === key ? ' aria-current="page"' : ''}>${esc(
+              t.nav[key]
+            )}</a>`
+        )
         .join('\n      ')}
     </nav>
     <div class="hdr__act">
@@ -325,35 +204,6 @@ function header(ctx, lang, paths, navKey) {
     </div>
   </div>
 </header>`
-}
-
-function hintBand(ctx, lang) {
-  const t = T[lang]
-  if (!t.hintBody) return ''
-  return `<section class="hint" aria-labelledby="hint-title">
-  <div class="wrap">
-    <div class="hint__box">
-      <div class="hint__l">
-        <p class="eyebrow">${esc(t.hintEyebrow)}</p>
-        <h2 class="hint__t" id="hint-title">${headline(t.hintTitle)}</h2>
-        <p class="hint__note">${esc(t.hintNote)}</p>
-      </div>
-      <div class="hint__r">
-        <p class="hint__p">${esc(t.hintBody)}</p>
-        ${
-          t.hintMeta?.length
-            ? `<dl class="hint__meta">${t.hintMeta
-                .map(
-                  ([k, v]) =>
-                    `<div class="hint__meta-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`
-                )
-                .join('')}</dl>`
-            : ''
-        }
-      </div>
-    </div>
-  </div>
-</section>`
 }
 
 function footer(ctx, lang) {
@@ -377,7 +227,7 @@ function footer(ctx, lang) {
         <div class="ftr__col">
           <h3>${esc(t.index)}</h3>
           <ul>
-            <li><a href="${ctx.base}${lang === 'de' ? 'arbeiten/' : 'en/work/'}">${esc(t.nav.works)}</a></li>
+            <li><a href="${ctx.base}${lang === 'de' ? 'galerie/' : 'en/gallery/'}">${esc(t.nav.gallery)}</a></li>
             <li><a href="${ctx.base}${lang === 'de' ? 'ueber-mich/' : 'en/about/'}">${esc(t.nav.about)}</a></li>
             <li><a href="${ctx.base}${lang === 'de' ? 'kontakt/' : 'en/contact/'}">${esc(t.nav.contact)}</a></li>
           </ul>
@@ -398,9 +248,17 @@ function footer(ctx, lang) {
         </div>
       </div>
     </div>
+    <div class="ftr__legal">
+      <p class="ftr__legal-h">${esc(t.legalTitle)}</p>
+      <div class="ftr__legal-body">
+        <p>${esc(t.rights)}</p>
+        <p>${esc(t.downloadsNote)}</p>
+        <p>${esc(t.madeWith)}</p>
+      </div>
+    </div>
     <div class="ftr__bot">
-      <span>© ${y} ${esc(ctx.site.name)}</span>
-      <span class="ftr__legal">
+      <span>${esc(t.copyright.replace('{year}', String(y)).replace('{name}', ctx.site.name))}</span>
+      <span class="ftr__links">
         <a href="${ctx.base}${lang === 'de' ? 'datenschutz/' : 'en/privacy/'}">${esc(t.privacy)}</a>
       </span>
     </div>
@@ -412,7 +270,6 @@ function page(ctx, { lang, title, description, body, paths, navKey, bodyClass = 
   const t = T[lang]
   const siteTitle = ctx.site.name || 'Portfolio'
   const fullTitle = title ? `${title} — ${siteTitle}` : siteTitle
-  const initial = (ctx.site.initial || siteTitle || 'P').slice(0, 2).toUpperCase()
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -426,6 +283,7 @@ function page(ctx, { lang, title, description, body, paths, navKey, bodyClass = 
 <html lang="${lang}" data-alt-de="${paths.current.de}" data-alt-en="${paths.current.en}">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description || ctx.site.tagline[lang] || '')}">
@@ -450,7 +308,6 @@ ${header(ctx, lang, paths, navKey)}
 <main id="main">
 ${body}
 </main>
-${hintBand(ctx, lang)}
 ${footer(ctx, lang)}
 <script type="module" src="/src/js/main.js"></script>
 </body>
@@ -459,7 +316,7 @@ ${footer(ctx, lang)}
 }
 
 /* ------------------------------------------------------------------ */
-/* page bodies                                                         */
+/* pieces                                                              */
 /* ------------------------------------------------------------------ */
 
 /* Hamburg silhouette, drawn simple on purpose — it reads as a city, not a logo. */
@@ -505,28 +362,44 @@ function skyline() {
 </svg>`
 }
 
-function hero(ctx, slots, lang, paths, data) {
+function sectionHead(eyebrow, title, right = '') {
+  return `<div class="sec__head">
+  <div class="sec__head-l">
+    <p class="eyebrow" data-reveal>${esc(eyebrow)}</p>
+    <h2 class="sec__t" data-reveal style="--d:80ms">${headline(title)}</h2>
+  </div>
+  ${right ? `<div class="sec__head-r" data-reveal style="--d:160ms">${right}</div>` : ''}
+</div>`
+}
+
+function hero(ctx, slots, lang, data) {
   const t = T[lang]
   const media = assetOf(ctx, data.hero_bild)
   const title = slots.titel || (lang === 'de' ? 'Video.\nBild.\nHamburg.' : 'Video.\nImage.\nHamburg.')
   const sub = slots.untertitel || ''
+  const galleryHref = `${ctx.base}${lang === 'de' ? 'galerie/' : 'en/gallery/'}`
+  const lines = title
+    .split('\n')
+    .map((line, i) => `<span class="hero__ln" style="--i:${i}"><span>${inline(line)}</span></span>`)
+    .join('')
+
   return `<section class="hero">
   <div class="hero__bg" aria-hidden="true">
     ${media ? `<div class="hero__media">${imgTag(ctx, media, { alt: '', sizes: '100vw', eager: true, className: 'hero__img' })}</div>` : ''}
     <span class="hero__light hero__light--l"></span>
     <span class="hero__light hero__light--r"></span>
     ${skyline()}
+    <span class="hero__beacon"></span>
     <span class="hero__battenburg"></span>
+    <span class="hero__scan"></span>
     <span class="hero__fade"></span>
   </div>
   <div class="wrap hero__in">
-    <p class="eyebrow">${esc(slots.eyebrow || 'Portfolio')}</p>
-    <h1 class="hero__t">${headline(title)}</h1>
+    <p class="eyebrow hero__eyebrow">${esc(slots.eyebrow || 'Portfolio')}</p>
+    <h1 class="hero__t">${lines}</h1>
     ${sub ? `<p class="hero__s">${esc(sub)}</p>` : ''}
     <div class="hero__b">
-      <a class="btn btn--primary" href="${ctx.base}${lang === 'de' ? 'arbeiten/' : 'en/work/'}">${PLAY}${esc(
-    lang === 'de' ? 'Arbeiten ansehen' : 'See the work'
-  )}</a>
+      <a class="btn btn--primary" href="${galleryHref}">${esc(t.galleryCta)} ${ARROW}</a>
       <a class="btn" href="${ctx.base}${lang === 'de' ? 'kontakt/' : 'en/contact/'}">${esc(t.contact)} ${ARROW}</a>
     </div>
   </div>
@@ -537,39 +410,90 @@ function hero(ctx, slots, lang, paths, data) {
 </section>`
 }
 
-function sectionHead(eyebrow, title, right = '') {
-  return `<div class="sec__head">
-  <div class="sec__head-l">
-    <p class="eyebrow">${esc(eyebrow)}</p>
-    <h2 class="sec__t">${headline(title)}</h2>
+/** Full-bleed ticker of gallery images. Decorative, duplicated for the loop. */
+function marquee(ctx, lang) {
+  const items = ctx.gallery.slice(0, 10)
+  if (!items.length) return ''
+  const set = (hidden) =>
+    `<ul class="marq__set"${hidden ? ' aria-hidden="true"' : ''}>${items
+      .map(
+        (it) =>
+          `<li class="marq__i">${imgTag(ctx, it.asset, {
+            alt: '',
+            size: 'small',
+            sizes: '260px',
+            className: 'marq__img',
+          })}</li>`
+      )
+      .join('')}</ul>`
+  return `<section class="marq" aria-label="${esc(
+    lang === 'de' ? 'Bilder aus der Galerie' : 'Images from the gallery'
+  )}">
+  <div class="marq__track">${set(false)}${set(true)}</div>
+</section>`
+}
+
+function idCard(ctx, lang) {
+  const t = T[lang]
+  const rows = [
+    [t.standort, ctx.site.standort[lang]],
+    [t.kosten, ctx.site.kosten[lang]],
+    [t.schwerpunkte, (ctx.site.schwerpunkte[lang] || []).join(' · ')],
+    [t.contact, ctx.site.discord],
+  ].filter(([, value]) => value)
+
+  return `<div class="idcard">
+  <span class="idcard__rail" aria-hidden="true"></span>
+  <div class="idcard__head">
+    <span class="idcard__mark">${esc((ctx.site.initial || 'M').slice(0, 1))}</span>
+    <span class="idcard__role">${esc(ctx.site.rolle[lang] || '')}</span>
   </div>
-  ${right ? `<div class="sec__head-r">${right}</div>` : ''}
+  <p class="idcard__name">${esc(ctx.site.name)}</p>
+  <dl class="idcard__rows">
+    ${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
+  </dl>
+  <p class="idcard__note">${esc(t.fanNote)}</p>
 </div>`
 }
 
-function emptyState(ctx, lang) {
+function galleryItem(ctx, item, lang, index) {
   const t = T[lang]
-  return `<div class="empty">
-  <p class="eyebrow">In Produktion</p>
-  <h3 class="empty__t">${esc(t.emptyTitle)}</h3>
-  <p class="empty__p">${esc(t.emptyText)}</p>
-  <p class="empty__p">${esc(t.emptyCta)} <a class="link" href="${ctx.base}${lang === 'de' ? 'kontakt/' : 'en/contact/'}">${esc(
-    t.contactCta
-  )}</a></p>
-</div>`
+  const a = item.asset
+  const ar = a.width && a.height ? (a.width / a.height).toFixed(4) : ''
+  return `<figure class="gitem" data-reveal style="--d:${Math.min(index, 9) * 55}ms">
+  <a class="gitem__open" href="${ctx.base}media/${a.large}" data-lightbox data-caption="${esc(
+    item.title
+  )}" data-download-label="${esc(t.download)}"${a.download ? ` data-download="${ctx.base}downloads/${a.download}"` : ''} aria-label="${esc(
+    item.title
+  )} — ${esc(t.view)}"${ar ? ` style="--ar:${ar}"` : ''}>
+    ${imgTag(ctx, a, {
+      alt: item.title,
+      size: 'small',
+      sizes: '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw',
+      className: 'gitem__img',
+    })}
+    <span class="gitem__zoom" aria-hidden="true">${EXPAND}</span>
+  </a>
+  <figcaption class="gitem__cap">
+    <span class="gitem__t">${esc(item.title)}</span>
+    ${
+      a.download
+        ? `<a class="gitem__dl" href="${ctx.base}downloads/${a.download}" download>${DOWNLOAD}<span>${esc(
+            t.download
+          )}</span><small>${esc(item.extLabel)}${a.bytes ? ` · ${esc(item.sizeLabel)}` : ''}</small></a>`
+        : ''
+    }
+  </figcaption>
+</figure>`
 }
+
+/* ------------------------------------------------------------------ */
+/* pages                                                               */
+/* ------------------------------------------------------------------ */
 
 export function renderHome(ctx, lang, item, paths) {
   const t = T[lang]
   const slots = item.slots[lang]
-  const featured = ctx.works.filter((w) => w.featured).slice(0, 6)
-  const showcase = featured.length ? featured : ctx.works.slice(0, 6)
-
-  const facts = [
-    ctx.site.kosten ? [t.kosten, ctx.site.kosten[lang]] : null,
-    ctx.site.standort ? [t.standort, ctx.site.standort[lang]] : null,
-    ctx.site.schwerpunkte && ctx.site.schwerpunkte[lang] && ctx.site.schwerpunkte[lang].length ? [t.schwerpunkte, ctx.site.schwerpunkte[lang].join(' · ')] : null,
-  ].filter(Boolean)
 
   const intro = `<section class="sec" id="profil">
   <div class="wrap">
@@ -577,62 +501,37 @@ export function renderHome(ctx, lang, item, paths) {
       slots.intro_eyebrow || (lang === 'de' ? 'Profil' : 'Profile'),
       slots.intro_titel || (lang === 'de' ? 'Wer hier arbeitet' : 'Who is behind this')
     )}
-    <div class="split">
-      <div class="prose prose--lead">${md(slots.intro || slots.body || '', ctx)}</div>
-      ${
-        facts.length
-          ? `<aside class="facts">
-        <dl class="facts__list">
-          ${facts
-            .map(
-              ([label, value]) =>
-                `<div class="facts__row"><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`
-            )
-            .join('')}
-        </dl>
-      </aside>`
-          : ''
-      }
+    <div class="profil">
+      <aside class="profil__side" data-reveal>${idCard(ctx, lang)}</aside>
+      <div class="profil__text prose prose--lead" data-reveal style="--d:120ms">${md(
+        slots.intro || slots.body || '',
+        ctx
+      )}</div>
     </div>
   </div>
 </section>`
 
-  const worksSection = `<section class="sec sec--works">
+  const was = `<section class="sec sec--dark">
   <div class="wrap">
     ${sectionHead(
-      t.worksEyebrow,
-      slots.arbeiten_titel || t.worksTitle,
-      `<a class="link-arrow" href="${ctx.base}${lang === 'de' ? 'arbeiten/' : 'en/work/'}">${esc(t.allWorks)} ${ARROW}</a>`
+      slots.was_eyebrow || t.wasEyebrow,
+      slots.was_titel || t.wasTitel,
+      `<span class="sec__count">01 — 03</span>`
     )}
-    ${
-      showcase.length
-        ? `<div class="wgrid" data-featured>${showcase
-            .map((w, i) => card(ctx, w, lang, i, i === 0 && showcase.length >= 3))
-            .join('\n')}</div>`
-        : emptyState(ctx, lang)
-    }
+    <div class="steps prose" data-reveal>${md(slots.was || t.wasFallback, ctx)}</div>
   </div>
 </section>`
-
-  const baWork = ctx.works.find((w) => w.before && w.after)
-  const baSection = baWork
-    ? `<section class="sec">
-  <div class="wrap">
-    ${sectionHead(slots.ba_eyebrow || (lang === 'de' ? 'Vorher / Nachher' : 'Before / After'), slots.ba_titel || (lang === 'de' ? 'Der Unterschied' : 'The difference'))}
-    ${beforeAfter(ctx, baWork, lang)}
-    <p class="sec__fine">${esc(t.baHint)}</p>
-  </div>
-</section>`
-    : ''
 
   const cta = `<section class="cta">
   <div class="wrap cta__in">
-    <p class="eyebrow">${esc(t.contact)}</p>
-    <h2 class="cta__t">${headline(slots.cta_titel || (lang === 'de' ? 'Reden wir.' : "Let's talk."))}</h2>
-    ${slots.cta_text ? `<p class="cta__p">${esc(slots.cta_text)}</p>` : ''}
-    <a class="btn btn--primary btn--lg" href="${ctx.base}${lang === 'de' ? 'kontakt/' : 'en/contact/'}">${esc(
-    t.contactCta
-  )} ${ARROW}</a>
+    <p class="eyebrow" data-reveal>${esc(t.contact)}</p>
+    <h2 class="cta__t" data-reveal style="--d:80ms">${headline(
+      slots.cta_titel || (lang === 'de' ? 'Reden wir.' : "Let's talk.")
+    )}</h2>
+    ${slots.cta_text ? `<p class="cta__p" data-reveal style="--d:140ms">${esc(slots.cta_text)}</p>` : ''}
+    <a class="btn btn--primary btn--lg" data-reveal style="--d:200ms" href="${ctx.base}${
+      lang === 'de' ? 'kontakt/' : 'en/contact/'
+    }">${esc(t.contactCta)} ${ARROW}</a>
   </div>
 </section>`
 
@@ -640,7 +539,7 @@ export function renderHome(ctx, lang, item, paths) {
     lang,
     title: '',
     description: slots.untertitel || '',
-    body: [hero(ctx, slots, lang, paths, item.data), intro, worksSection, baSection, cta].join('\n'),
+    body: [hero(ctx, slots, lang, item.data), marquee(ctx, lang), intro, was, cta].filter(Boolean).join('\n'),
     paths,
     navKey: 'home',
     bodyClass: 'page-home',
@@ -648,97 +547,45 @@ export function renderHome(ctx, lang, item, paths) {
   })
 }
 
-export function renderWorks(ctx, lang, item, paths) {
+export function renderGallery(ctx, lang, item, paths) {
   const t = T[lang]
   const slots = item.slots[lang]
-  const all = ctx.works
-  const types = [...new Set(all.map((w) => w.typ))]
-
-  const chips = types.length > 1
-    ? `<div class="chips" role="group" aria-label="${esc(t.filterAll)}">
-      <button class="chip is-on" type="button" data-filter="all">${esc(t.filterAll)}</button>
-      ${types.map((ty) => `<button class="chip" type="button" data-filter="${esc(ty)}">${esc(t.types[ty] || ty)}</button>`).join('\n      ')}
-    </div>`
-    : ''
+  const all = ctx.gallery
+  const count = `${all.length} ${all.length === 1 ? t.countOne : t.countMany}`
 
   const head = `<section class="page-head">
   <div class="wrap">
-    <p class="eyebrow">${esc(slots.eyebrow || t.allWorksEyebrow)}</p>
-    <h1 class="page-head__t">${headline(slots.titel || t.worksTitle)}</h1>
+    <p class="eyebrow">${esc(slots.eyebrow || t.galEyebrow)}</p>
+    <h1 class="page-head__t">${headline(slots.titel || t.galTitel)}</h1>
     ${slots.lead ? `<p class="page-head__lead">${esc(slots.lead)}</p>` : ''}
-    ${chips}
+    ${all.length ? `<p class="page-head__meta">${esc(count)} · ${esc(t.galNote)}</p>` : ''}
   </div>
 </section>`
 
   const grid = all.length
     ? `<section class="sec sec--flush">
   <div class="wrap">
-    <div class="wgrid" data-filter-target>${all
-      .map((w, i) => card(ctx, w, lang, i, i === 0 && all.length >= 3))
-      .join('\n')}</div>
-    <p class="sec__fine is-hidden" data-filter-empty>${esc(t.emptyText)}</p>
+    <div class="gal" data-gallery>${all.map((it, i) => galleryItem(ctx, it, lang, i)).join('\n')}</div>
+    <p class="sec__fine">${esc(t.galHint)}</p>
   </div>
 </section>`
-    : `<section class="sec sec--flush"><div class="wrap">${emptyState(ctx, lang)}</div></section>`
+    : `<section class="sec sec--flush">
+  <div class="wrap">
+    <div class="empty">
+      <h2 class="empty__t">${esc(t.galEmptyTitel)}</h2>
+      <p class="empty__p">${esc(t.galEmptyText)}</p>
+    </div>
+  </div>
+</section>`
 
   return page(ctx, {
     lang,
-    title: slots.titel || t.worksTitle,
-    description: slots.lead || '',
+    title: slots.titel || t.galTitel,
+    description: slots.lead || t.galLead,
     body: head + grid,
     paths,
-    navKey: 'works',
-    bodyClass: 'page-works',
-  })
-}
-
-export function renderWork(ctx, lang, work, neighbours, paths) {
-  const t = T[lang]
-  const meta = [
-    work.jahr ? [t.year, work.jahr] : null,
-    [t.type, typeLabel(work, lang)],
-    work.tools ? [t.tools, work.tools] : null,
-    work.client ? [t.client, work.client] : null,
-    work.duration ? [t.duration, work.duration] : null,
-  ].filter(Boolean)
-
-  const body = `<article class="work">
-  <div class="wrap">
-    <a class="back" href="${ctx.base}${lang === 'de' ? 'arbeiten/' : 'en/work/'}">${ARROW} ${esc(t.back)}</a>
-    <header class="work__head">
-      <p class="eyebrow">${esc(typeLabel(work, lang))}${work.jahr ? ` — ${esc(work.jahr)}` : ''}</p>
-      <h1 class="work__t">${esc(work.title[lang])}</h1>
-      ${work.lead[lang] ? `<p class="work__lead">${esc(work.lead[lang])}</p>` : ''}
-    </header>
-    <div class="work__media">${workMedia(ctx, work, lang)}</div>
-    <div class="work__grid">
-      <div class="prose">${md(work.body[lang], ctx)}</div>
-      <aside class="work__aside">
-        <dl class="facts__list">
-          ${meta.map(([k, v]) => `<div class="facts__row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
-        </dl>
-      </aside>
-    </div>
-    ${
-      neighbours.prev || neighbours.next
-        ? `<nav class="work__nav">
-      ${neighbours.prev ? `<a class="work__nav-a" href="${ctx.base}${neighbours.prev.paths[lang]}"><span>${esc(t.prev)}</span><strong>${esc(neighbours.prev.title[lang])}</strong></a>` : '<span></span>'}
-      ${neighbours.next ? `<a class="work__nav-a work__nav-a--r" href="${ctx.base}${neighbours.next.paths[lang]}"><span>${esc(t.next)}</span><strong>${esc(neighbours.next.title[lang])}</strong></a>` : '<span></span>'}
-    </nav>`
-        : ''
-    }
-  </div>
-</article>`
-
-  return page(ctx, {
-    lang,
-    title: work.title[lang],
-    description: work.lead[lang] || work.title[lang],
-    body,
-    paths,
-    navKey: 'works',
-    bodyClass: 'page-work',
-    ogImage: assetOf(ctx, work.cover)?.large || null,
+    navKey: 'gallery',
+    bodyClass: 'page-gallery',
   })
 }
 
@@ -746,6 +593,34 @@ export function renderAbout(ctx, lang, item, paths) {
   const t = T[lang]
   const slots = item.slots[lang]
   const portrait = assetOf(ctx, item.data.portrait)
+  const pick = (key) => String(item.data[`${key}_${lang}`] ?? item.data[key] ?? '').trim()
+
+  const facts = [
+    [t.rolle, ctx.site.rolle[lang]],
+    [t.standort, ctx.site.standort[lang]],
+    [t.sprachen, pick('sprachen')],
+    [t.werkzeug, pick('werkzeug')],
+    [t.erfahrung, pick('erfahrung')],
+    [t.kosten, ctx.site.kosten[lang]],
+    [t.verfuegbar, pick('verfuegbar')],
+    [t.contact, ctx.site.discord],
+  ].filter(([, value]) => value)
+
+  const blocks = [
+    ['werdegang', lang === 'de' ? 'Werdegang' : 'Background'],
+    ['wie_ich_arbeite', lang === 'de' ? 'Wie ich arbeite' : 'How I work'],
+    ['warum', lang === 'de' ? 'Warum Emergency Hamburg' : 'Why Emergency Hamburg'],
+    ['grenzen', lang === 'de' ? 'Was ich nicht mache' : 'What I do not do'],
+  ]
+    .filter(([key]) => slots[key])
+    .map(
+      ([key, title]) =>
+        `<div class="block" data-reveal><h2 class="block__t">${esc(title)}</h2><div class="prose">${md(
+          slots[key],
+          ctx
+        )}</div></div>`
+    )
+    .join('')
 
   const body = `<section class="page-head">
   <div class="wrap">
@@ -757,17 +632,30 @@ export function renderAbout(ctx, lang, item, paths) {
 <section class="sec sec--flush">
   <div class="wrap">
     <div class="about">
-      <div class="about__col">
-        ${slots.werdegang ? `<div class="block"><h2 class="block__t">${esc(lang === 'de' ? 'Werdegang' : 'Background')}</h2><div class="prose">${md(slots.werdegang, ctx)}</div></div>` : ''}
-        ${slots.werkzeug ? `<div class="block"><h2 class="block__t">${esc(lang === 'de' ? 'Werkzeug' : 'Toolkit')}</h2><div class="prose">${md(slots.werkzeug, ctx)}</div></div>` : ''}
-        ${slots.warum ? `<div class="block"><h2 class="block__t">${esc(lang === 'de' ? 'Warum Hamburg' : 'Why Hamburg')}</h2><div class="prose">${md(slots.warum, ctx)}</div></div>` : ''}
-        ${!slots.werdegang && !slots.werkzeug && !slots.warum ? `<div class="prose">${md(slots.intro || slots.body || '', ctx)}</div>` : ''}
+      <div class="about__main">
+        ${
+          blocks ||
+          `<div class="prose">${md(slots.intro || slots.body || '', ctx)}</div>`
+        }
       </div>
-      ${
-        portrait
-          ? `<aside class="about__aside"><figure class="fig fig--portrait">${imgTag(ctx, portrait, { alt: ctx.site.name, sizes: '(max-width: 900px) 100vw, 380px', eager: true })}</figure></aside>`
-          : ''
-      }
+      <aside class="about__aside">
+        ${
+          portrait
+            ? `<figure class="fig fig--portrait" data-reveal>${imgTag(ctx, portrait, {
+                alt: ctx.site.name,
+                sizes: '(max-width: 900px) 100vw, 360px',
+                eager: true,
+              })}</figure>`
+            : `<div class="mono" data-reveal><span class="mono__mark">${esc(
+                (ctx.site.initial || 'M').slice(0, 1)
+              )}</span><span class="mono__line">${esc(ctx.site.name)}</span></div>`
+        }
+        <dl class="facts" data-reveal style="--d:100ms">
+          ${facts
+            .map(([k, v]) => `<div class="facts__row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
+            .join('')}
+        </dl>
+      </aside>
     </div>
   </div>
 </section>`
@@ -802,18 +690,26 @@ export function renderContact(ctx, lang, item, paths) {
 </section>
 <section class="sec sec--flush">
   <div class="wrap">
-    <ul class="contact">
+    <ul class="contact" data-reveal>
       ${rows
         .map(
           ([label, value, href]) => `<li class="contact__row">
         <span class="contact__label">${esc(label)}</span>
-        <span class="contact__value">${href ? `<a href="${esc(href)}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(value)}</a>` : esc(value)}</span>
-        <button class="contact__copy" type="button" data-copy="${esc(value)}" aria-label="${esc(t.copy)}">${esc(t.copy)}</button>
+        <span class="contact__value">${
+          href ? `<a href="${esc(href)}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(value)}</a>` : esc(value)
+        }</span>
+        <button class="contact__copy" type="button" data-copy="${esc(value)}" aria-label="${esc(t.copy)}">${esc(
+          t.copy
+        )}</button>
       </li>`
         )
         .join('\n      ')}
     </ul>
-    ${slots.body || slots.intro ? `<div class="prose prose--contact">${md(slots.body || slots.intro, ctx)}</div>` : ''}
+    ${
+      slots.body || slots.intro
+        ? `<div class="prose prose--contact" data-reveal style="--d:120ms">${md(slots.body || slots.intro, ctx)}</div>`
+        : ''
+    }
   </div>
 </section>`
 

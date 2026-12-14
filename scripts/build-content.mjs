@@ -4,7 +4,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { walk, readNote, splitLangs, parseSlots, wikiName, toArray, slugify } from './content/vault.mjs'
 import { prepareMedia } from './content/media.mjs'
-import { renderHome, renderWorks, renderWork, renderAbout, renderContact, renderLegal, render404 } from './content/render.mjs'
+import { scanGallery } from './content/gallery.mjs'
+import { renderHome, renderGallery, renderAbout, renderContact, renderLegal, render404 } from './content/render.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const VAULT = process.env.PORTFOLIO_VAULT || 'C:\\Users\\Today\\Vaults\\.portfolioV1'
@@ -14,7 +15,7 @@ const WATCH = process.argv.includes('--watch')
 
 const ROUTES = {
   home: { de: '', en: 'en/' },
-  works: { de: 'arbeiten/', en: 'en/work/' },
+  gallery: { de: 'galerie/', en: 'en/gallery/' },
   about: { de: 'ueber-mich/', en: 'en/about/' },
   contact: { de: 'kontakt/', en: 'en/contact/' },
   privacy: { de: 'datenschutz/', en: 'en/privacy/' },
@@ -28,26 +29,13 @@ function bi(data, key, fallback = '') {
   return { de: String(de || ''), en: String(en || '') }
 }
 
-function firstParagraph(markdown, max = 220) {
-  const plain = String(markdown || '')
-    .replace(/!\[\[[^\]]*\]\]/g, '')
-    .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2')
-    .replace(/\[\[([^\]]+)\]\]/g, '$1')
-    .replace(/[#>*_`]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-  if (!plain) return ''
-  if (plain.length <= max) return plain
-  const cut = plain.slice(0, max)
-  return `${cut.slice(0, cut.lastIndexOf(' '))}…`
-}
-
 async function loadNotes() {
   const files = (await walk(VAULT)).filter((f) => f.toLowerCase().endsWith('.md'))
   const notes = []
   for (const file of files) {
     const rel = path.relative(VAULT, file).split(path.sep).join('/')
-    if (rel.startsWith('Vorlagen/') || rel === 'Welcome.md') continue
+    if (rel.startsWith('Vorlagen/') || rel === 'Welcome.md' || rel === 'Produktion.md') continue
+    if (rel.startsWith('Galerie/')) continue
     const note = await readNote(file)
     const langs = splitLangs(note.content)
     notes.push({ ...note, rel, langs, inFolder: rel.split('/')[0] })
@@ -65,68 +53,14 @@ function collectMediaNames(notes) {
     const d = note.data
     if (d.seite === 'einstellungen') continue
     if (d.entwurf === true && !SHOW_DRAFTS) continue
-    ;['cover', 'portrait', 'hero_bild', 'vorher', 'nachher', 'poster'].forEach((k) => {
+    ;['portrait', 'hero_bild', 'poster'].forEach((k) => {
       if (typeof d[k] === 'string' && d[k].startsWith('[[')) add(d[k])
     })
-    toArray(d.galerie).forEach(add)
-    toArray(d.gallery).forEach(add)
     // inline code and fenced code are documentation, not embeds
     const body = note.content.replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '')
     for (const m of body.matchAll(/!\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g)) names.add(m[1].trim())
   }
   return [...names]
-}
-
-function buildWorks(notes) {
-  const works = []
-  for (const note of notes) {
-    const d = note.data
-    if (!d.typ) continue
-    if (note.inFolder !== 'Arbeiten') continue
-    if (d.entwurf === true && !SHOW_DRAFTS) continue
-
-    const title = bi(d, 'titel')
-    if (!title.de) title.de = path.basename(note.file, '.md')
-    if (!title.en) title.en = title.de
-
-    const slug = d.slug ? slugify(d.slug) : slugify(title.de)
-    const gallery = [...toArray(d.galerie), ...toArray(d.gallery)].map((v) => wikiName(v)).filter(Boolean)
-    const body = {
-      de: note.langs.de.replace(/^###\s+(lead|intro|vorspann)\s*$/im, '').trim(),
-      en: note.langs.en.replace(/^###\s+(lead|intro|vorspann)\s*$/im, '').trim(),
-    }
-    const slots = { de: parseSlots(note.langs.de), en: parseSlots(note.langs.en) }
-
-    works.push({
-      slug,
-      typ: String(d.typ).toLowerCase(),
-      jahr: d.jahr ? String(d.jahr) : '',
-      tools: d.tools ? toArray(d.tools).join(' · ') : d.werkzeug ? String(d.werkzeug) : '',
-      client: d.kunde ? String(d.kunde) : '',
-      duration: d.dauer ? String(d.dauer) : '',
-      featured: d.featured === true || d.empfohlen === true,
-      order: Number(d.reihenfolge ?? 999),
-      title,
-      lead: {
-        de: slots.de.lead || slots.de.intro || firstParagraph(body.de),
-        en: slots.en.lead || slots.en.intro || firstParagraph(body.en),
-      },
-      body: { de: slots.de.body || body.de, en: slots.en.body || body.en },
-      cover: wikiName(d.cover),
-      before: wikiName(d.vorher),
-      after: wikiName(d.nachher),
-      video: d.video ? String(d.video) : '',
-      gallery,
-      paths: { de: `arbeiten/${slug}/`, en: `en/work/${slug}/` },
-    })
-  }
-
-  works.sort((a, b) => {
-    if (a.featured !== b.featured) return a.featured ? -1 : 1
-    if (a.order !== b.order) return a.order - b.order
-    return String(b.jahr).localeCompare(String(a.jahr))
-  })
-  return works
 }
 
 function buildSite(notes) {
@@ -177,14 +111,25 @@ async function build() {
   const t0 = Date.now()
   const notes = await loadNotes()
 
-  const mediaInfo = await prepareMedia({ vault: VAULT, root: ROOT, names: collectMediaNames(notes) })
+  const galleryFiles = await scanGallery(VAULT)
+  const galleryNames = galleryFiles.map((g) => g.name)
+
+  const mediaInfo = await prepareMedia({
+    vault: VAULT,
+    root: ROOT,
+    names: [...collectMediaNames(notes), ...galleryNames],
+    downloads: galleryNames,
+  })
+
   const site = buildSite(notes)
-  const works = buildWorks(notes)
+  const gallery = galleryFiles
+    .map((g) => ({ ...g, asset: mediaInfo.map.get(g.name.toLowerCase()) || null }))
+    .filter((g) => g.asset)
 
   const ctx = {
     base: BASE,
     site,
-    works,
+    gallery,
     media: mediaInfo.map,
   }
 
@@ -199,18 +144,16 @@ async function build() {
     })
 
     const home = safePage('start')
-    if (home) {
-      await writeFile(
-        lang === 'de' ? 'index.html' : 'en/index.html',
-        renderHome(ctx, lang, home, pathsFor('home')),
-        written
-      )
-    }
-
-    const worksPage = safePage('arbeiten')
     await writeFile(
-      lang === 'de' ? 'arbeiten/index.html' : 'en/work/index.html',
-      renderWorks(ctx, lang, worksPage, pathsFor('works')),
+      lang === 'de' ? 'index.html' : 'en/index.html',
+      renderHome(ctx, lang, home, pathsFor('home')),
+      written
+    )
+
+    const galleryPage = safePage('galerie') || safePage('arbeiten')
+    await writeFile(
+      lang === 'de' ? 'galerie/index.html' : 'en/gallery/index.html',
+      renderGallery(ctx, lang, galleryPage, pathsFor('gallery')),
       written
     )
 
@@ -234,14 +177,6 @@ async function build() {
       renderLegal(ctx, lang, privacy, pathsFor('privacy'), ''),
       written
     )
-
-    works.forEach((work, i) => {
-      const neighbours = { prev: works[i - 1] || null, next: works[i + 1] || null }
-      const paths = {
-        current: { de: work.paths.de, en: work.paths.en },
-      }
-      writeFile(`${work.paths[lang]}index.html`, renderWork(ctx, lang, work, neighbours, paths), written)
-    })
 
     report.push(
       writeFile(
@@ -268,7 +203,6 @@ async function build() {
   for (const old of previous) {
     if (!current.has(old)) {
       await fs.rm(path.join(ROOT, old), { force: true })
-      // drop the directory too, if it just became empty
       let dir = path.dirname(path.join(ROOT, old))
       while (dir !== ROOT) {
         try {
@@ -282,14 +216,13 @@ async function build() {
   }
   await fs.writeFile(manifestPath, JSON.stringify([...current].sort(), null, 2), 'utf8')
 
-  const missingPages = ['start', 'ueber', 'kontakt', 'datenschutz'].filter((k) => !pageItem(notes, k))
+  const missingPages = ['start', 'galerie', 'ueber', 'kontakt', 'datenschutz'].filter((k) => !pageItem(notes, k))
   if (missingPages.length) log(`  ! fehlende Seiten in der Vault: ${missingPages.join(', ')}`)
   if (mediaInfo.missing.length) log(`  ! fehlende Dateien: ${mediaInfo.missing.join(', ')}`)
-  const noEn = works.filter((w) => w.lead.en === w.lead.de && w.body.en === w.body.de)
-  if (noEn.length) log(`  i englischer Text fehlt bei: ${noEn.map((w) => w.slug).join(', ')}`)
+  if (!gallery.length) log('  i Galerie ist leer: Bilder in den Ordner "Galerie" legen')
 
   log(
-    `content  ${works.length} Arbeiten · ${mediaInfo.map.size} Medien · ${written.length} Seiten · ${Date.now() - t0} ms`
+    `content  ${gallery.length} Bilder · ${mediaInfo.map.size} Medien · ${written.length} Seiten · ${Date.now() - t0} ms`
   )
 }
 

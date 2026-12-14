@@ -85,37 +85,56 @@ if (burger) {
 }
 
 /* ---------------------------------------------------------------- */
-/* before / after                                                    */
+/* scroll reveal                                                     */
 /* ---------------------------------------------------------------- */
 
-$$('[data-ba]').forEach((root) => {
-  const frame = $('.ba__frame', root)
-  const range = $('.ba__range', root)
-  if (!frame || !range) return
-  const apply = () => {
-    frame.style.setProperty('--pos', `${range.value}%`)
+const revealItems = $$('[data-reveal]')
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+if (revealItems.length && !reduceMotion && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('is-in')
+        io.unobserve(entry.target)
+      })
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+  )
+  revealItems.forEach((el) => io.observe(el))
+} else {
+  revealItems.forEach((el) => el.classList.add('is-in'))
+}
+
+/* ---------------------------------------------------------------- */
+/* hero: sky drifts slower than the page                             */
+/* ---------------------------------------------------------------- */
+
+const hero = $('.hero')
+const sky = hero?.querySelector('.hero__sky')
+
+if (hero && sky && !reduceMotion) {
+  let ticking = false
+  const shift = () => {
+    const rect = hero.getBoundingClientRect()
+    if (rect.bottom > 0) {
+      sky.style.setProperty('--sky-y', `${Math.min(rect.top * 0.18, 40)}px`)
+    }
+    ticking = false
   }
-  range.addEventListener('input', apply)
-  apply()
-})
-
-/* ---------------------------------------------------------------- */
-/* video facade                                                      */
-/* ---------------------------------------------------------------- */
-
-$$('.facade[data-video]').forEach((facade) => {
-  $('.facade__btn', facade)?.addEventListener('click', () => {
-    const id = facade.dataset.video
-    if (!id) return
-    const iframe = document.createElement('iframe')
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1`
-    iframe.title = facade.dataset.title || 'Video'
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
-    iframe.allowFullscreen = true
-    iframe.setAttribute('loading', 'lazy')
-    facade.replaceChildren(iframe)
-  })
-})
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(shift)
+      }
+    },
+    { passive: true }
+  )
+  shift()
+}
 
 /* ---------------------------------------------------------------- */
 /* lightbox                                                          */
@@ -131,11 +150,18 @@ if (items.length) {
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
     </button>
     <img alt="">
-    <p class="lb__cap"></p>`
+    <div class="lb__bar">
+      <p class="lb__cap"></p>
+      <a class="lb__dl" download hidden>
+        <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8v8.4M4.6 7 8 10.4 11.4 7M2.5 13.4h11" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <span></span>
+      </a>
+    </div>`
 
   document.body.appendChild(box)
   const img = $('img', box)
   const cap = $('.lb__cap', box)
+  const dl = $('.lb__dl', box)
   const closeBtn = $('.lb__close', box)
   let opener = null
 
@@ -151,7 +177,16 @@ if (items.length) {
     img.src = link.getAttribute('href')
     img.alt = link.dataset.caption || ''
     cap.textContent = link.dataset.caption || ''
+    if (link.dataset.download) {
+      dl.href = link.dataset.download
+      dl.hidden = false
+      $('span', dl).textContent = link.dataset.downloadLabel || 'Download'
+    } else {
+      dl.hidden = true
+      dl.removeAttribute('href')
+    }
     box.classList.add('is-open')
+    document.body.classList.add('nav-open')
     closeBtn.focus()
   }
 
@@ -168,30 +203,6 @@ if (items.length) {
   })
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && box.classList.contains('is-open')) close()
-  })
-}
-
-/* ---------------------------------------------------------------- */
-/* filters                                                           */
-/* ---------------------------------------------------------------- */
-
-const chips = $$('.chip')
-const grid = $('[data-filter-target]')
-if (chips.length && grid) {
-  const cards = $$('.card', grid)
-  const empty = $('[data-filter-empty]')
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      chips.forEach((c) => c.classList.toggle('is-on', c === chip))
-      const filter = chip.dataset.filter
-      let visible = 0
-      cards.forEach((card) => {
-        const match = filter === 'all' || card.dataset.type === filter
-        card.classList.toggle('is-hidden', !match)
-        if (match) visible++
-      })
-      if (empty) empty.classList.toggle('is-hidden', visible > 0)
-    })
   })
 }
 

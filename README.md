@@ -1,10 +1,11 @@
-# Portfolio
+# Martod — Portfolio
 
-Statische Portfolio-Seite. Inhalt kommt aus Obsidian, die Seite wird daraus gebaut.
+Statische Portfolio-Seite. Inhalt kommt aus dem Vault, die Seite wird daraus gebaut.
 
 - **Projekt:** `C:\Users\Today\.portfolioV1`
 - **Vault:** `C:\Users\Today\Vaults\.portfolioV1`
 - **Sprachen:** Deutsch unter `/`, Englisch unter `/en/`
+- **Seiten:** Start, Galerie, Über mich, Kontakt, Datenschutz
 
 ## Befehle
 
@@ -16,7 +17,7 @@ npm run build      # Produktionsbuild nach dist/
 npm run preview    # dist/ lokal ansehen
 ```
 
-`npm run dev` baut zuerst den Content, startet dann den Watcher und Vite. Speichern in Obsidian → Seite lädt neu.
+`npm run dev` baut zuerst den Content, startet dann den Watcher und Vite. Speichern im Vault → Seite lädt neu.
 
 ## Aufbau
 
@@ -25,27 +26,30 @@ scripts/
   build-content.mjs        Vault lesen, Medien kopieren, HTML schreiben
   dev.mjs                  Watcher + Vite parallel
   content/vault.mjs        Frontmatter, DE/EN-Split, Slots
-  content/media.mjs        Bilder nach WebP, zwei Größen
+  content/gallery.mjs      Bilder in Galerie/ einsammeln
+  content/media.mjs        Bilder nach WebP (zwei Größen) + Originale für Download
   content/render.mjs       HTML der Seiten
 src/
   styles/                  tokens, base, layout, components
-  js/main.js               Navigation, Slider, Lightbox, Filter, Video
-  fonts/                   Inter (self-hosted)
+  js/main.js               Navigation, Reveal, Lightbox, Copy
+  fonts/                   Inter + Bebas Neue (self-hosted)
 public/media/              generierte WebP-Dateien
+public/downloads/          Originaldateien für den Galerie-Download
 ```
 
-Generiert und deshalb **committed**: alle `.html` im Wurzelverzeichnis, `public/media/`, `.generated.json`.
-Nicht committed: `node_modules/`, `dist/`.
+Generiert und deshalb **committed**: alle `.html`, `public/media/`, `public/downloads/`.
+Nicht committed: `node_modules/`, `dist/`, `.generated.json`.
 
 ## Inhalt ändern
 
 Alles im Vault. Kurzfassung:
 
-- Seite = eine Note mit `seite: start|arbeiten|ueber|kontakt|impressum|datenschutz`
-- Arbeit = eine Note in `Arbeiten/` mit `typ:` und ohne `entwurf: true`
-- Sprache = `## DE` und `## EN` in derselben Note
+- Seite = eine Note mit `seite: start|galerie|ueber|kontakt|datenschutz`
+- Shell = `Seiten/Einstellungen.md` (`name`, `discord`, `kosten`, `schwerpunkte_*`)
+- Galerie = Bild in `Galerie/` legen. Reihenfolge = Dateiname. Fertig.
+- Sprache = `## DE` und `## EN` in derselben Note (EN fällt auf DE zurück)
 - Textbausteine = `### schluessel`
-- Bilder = `![[dateiname.png]]`, Dateien liegen in `Anhänge/`
+- Bilder im Text = `![[dateiname.png]]`
 
 Details stehen in `Welcome.md` im Vault.
 
@@ -67,4 +71,4 @@ $env:BASE_PATH='/unterpfad/'; npm run build
 
 - `sharp` und `esbuild` brauchen Install-Skripte. Falls npm sie blockiert: `npm approve-scripts sharp esbuild && npm rebuild`.
 - Vault-Pfad überschreiben: `$env:PORTFOLIO_VAULT='D:\anderer\vault'`
-- Entwürfe ansehen: `$env:PORTFOLIO_DRAFTS='1'; npm run dev`
+- EN fällt auf DE zurück, wenn ein Slot im `## EN`-Block fehlt.

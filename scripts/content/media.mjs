@@ -18,11 +18,18 @@ function stamp(stat) {
  * Copies every referenced asset from the vault into public/media,
  * converting raster images to webp (large + small).
  *
- * Returns Map<lowercase basename, { large, small, width, height, kind }>
+ * Names listed in `downloads` are additionally copied to public/downloads
+ * in their original format, so the gallery can hand out the source file.
+ *
+ * Returns Map<lowercase basename, { large, small, width, height, kind, download, bytes }>
  */
-export async function prepareMedia({ vault, root, names }) {
+export async function prepareMedia({ vault, root, names, downloads = [] }) {
   const outDir = path.join(root, 'public', 'media')
+  const dlDir = path.join(root, 'public', 'downloads')
   await fs.mkdir(outDir, { recursive: true })
+  await fs.mkdir(dlDir, { recursive: true })
+
+  const downloadSet = new Set(downloads.map((n) => path.basename(String(n)).toLowerCase()))
 
   const index = new Map()
   for (const file of await walk(vault)) {
@@ -34,6 +41,7 @@ export async function prepareMedia({ vault, root, names }) {
   const map = new Map()
   const missing = []
   const written = new Set()
+  const downloadsWritten = new Set()
   let converted = 0
 
   for (const rawName of names) {
@@ -53,11 +61,19 @@ export async function prepareMedia({ vault, root, names }) {
     const hash = crypto.createHash('sha1').update(src + stamp(stat)).digest('hex').slice(0, 8)
     const base = `${slugify(path.basename(src, path.extname(src))) || 'asset'}-${hash}`
 
+    // original file for free download
+    let download = null
+    if (downloadSet.has(key)) {
+      download = `${base}${ext}`
+      await fs.copyFile(src, path.join(dlDir, download))
+      downloadsWritten.add(download)
+    }
+
     if (VIDEO_EXT.has(ext)) {
       const out = `${base}${ext}`
       await fs.copyFile(src, path.join(outDir, out))
       written.add(out)
-      map.set(key, { kind: 'video', large: out, small: out, width: 1280, height: 720 })
+      map.set(key, { kind: 'video', large: out, small: out, width: 1280, height: 720, download, bytes: stat.size })
       continue
     }
 
@@ -65,7 +81,16 @@ export async function prepareMedia({ vault, root, names }) {
       const out = `${base}${ext}`
       await fs.copyFile(src, path.join(outDir, out))
       written.add(out)
-      map.set(key, { kind: 'image', large: out, small: out, width: 0, height: 0 })
+      let w = 0
+      let h = 0
+      try {
+        const m = await sharp(src).metadata()
+        w = m.width || 0
+        h = m.height || 0
+      } catch {
+        /* svg without intrinsic size */
+      }
+      map.set(key, { kind: 'image', large: out, small: out, width: w, height: h, smallWidth: 0, download, bytes: stat.size })
       continue
     }
 
@@ -106,7 +131,20 @@ export async function prepareMedia({ vault, root, names }) {
         .toFile(smallPath)
     }
 
-    map.set(key, { kind: 'image', large, small, width, height })
+    // the width descriptors in srcset must describe the files we actually wrote
+    const largeMeta = await sharp(largePath).metadata()
+    const smallMeta = await sharp(smallPath).metadata()
+
+    map.set(key, {
+      kind: 'image',
+      large,
+      small,
+      width: largeMeta.width || width,
+      height: largeMeta.height || height,
+      smallWidth: smallMeta.width || 0,
+      download,
+      bytes: stat.size,
+    })
   }
 
   // prune media that is no longer referenced
@@ -115,5 +153,10 @@ export async function prepareMedia({ vault, root, names }) {
     if (!written.has(file)) await fs.rm(path.join(outDir, file), { force: true })
   }
 
-  return { map, missing, converted, written }
+  // and downloads that no longer exist in the vault
+  for (const file of await fs.readdir(dlDir)) {
+    if (!downloadsWritten.has(file)) await fs.rm(path.join(dlDir, file), { force: true })
+  }
+
+  return { map, missing, converted, written, downloads: downloadsWritten }
 }
