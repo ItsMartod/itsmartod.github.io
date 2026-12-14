@@ -2,6 +2,8 @@
 
 Statische Portfolio-Seite. Inhalt kommt aus dem Vault, die Seite wird daraus gebaut.
 
+- **Live:** https://itsmartod.github.io
+- **Repo:** https://github.com/ItsMartod/itsmartod.github.io
 - **Projekt:** `C:\Users\Today\.portfolioV1`
 - **Vault:** `C:\Users\Today\Vaults\.portfolioV1`
 - **Sprachen:** Deutsch unter `/`, Englisch unter `/en/`
@@ -55,9 +57,21 @@ Details stehen in `Welcome.md` im Vault.
 
 ## Deploy
 
-GitHub Actions (`.github/workflows/deploy.yml`): Push auf `main` → Pages.
+Jeder Push auf `main` deployt: `.github/workflows/deploy.yml` baut `dist/` und lädt es auf GitHub Pages. Der Lauf dauert etwa eine Minute, danach steht die Seite unter https://itsmartod.github.io.
 
-Im Repo unter **Settings → Pages → Source: GitHub Actions** einmal umstellen. Der Basispfad wird automatisch gesetzt (`/repo-name/` bei Projektseiten, `/` bei `<user>.github.io`).
+- Das Repo heißt `itsmartod.github.io`, also ist es eine **Nutzerseite** und liegt im Wurzelverzeichnis der Domain. Der Workflow setzt den Basispfad automatisch auf `/`.
+- Bei einem anderen Repo-Namen (`/repo-name/`) greift derselbe Workflow ohne Änderung.
+- **Pages-Quelle muss „GitHub Actions" sein** (Settings → Pages → Source). Steht sie auf „Deploy from a branch", wird der rohe Branch ausgeliefert und alle Pfade unter `public/` brechen.
+- Einmalig nötig: **Git-Objektformat SHA-1.** Ein SHA-256-Repo kann `actions/checkout` nicht auschecken; das Format lässt sich nach dem Anlegen nicht mehr ändern.
+
+### Was committet wird
+
+Die fertigen Seiten liegen schon im Repo, damit ein Push ohne lokalen Build funktioniert. Nach jeder Inhaltsänderung also **erst bauen, dann committen**:
+
+```powershell
+npm run content && npm run build
+git add -A && git commit -m "Inhalt aktualisiert" && git push
+```
 
 ## Hosting woanders
 
