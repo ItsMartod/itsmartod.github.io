@@ -9,6 +9,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "vite build",
     "preview": "vite preview",
+    "publish": "node scripts/publish.mjs",
     "serve": "npm run content && npm run dev"
   },
   "dependencies": {
