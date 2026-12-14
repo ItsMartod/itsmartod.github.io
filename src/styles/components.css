@@ -572,6 +572,11 @@
   color: var(--text);
 }
 
+/* the source keeps the description on its own line — no empty line on screen */
+.steps li strong + br {
+  display: none;
+}
+
 .steps li p,
 .steps li > *:not(strong) {
   color: var(--text-2);
