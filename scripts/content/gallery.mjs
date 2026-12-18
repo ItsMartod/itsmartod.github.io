@@ -4,11 +4,17 @@ import { walk } from './notes.mjs'
 
 const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif'])
 
-/** `eh-nacht-01.png` -> `Eh nacht 01` */
+/** `01-eh-nacht.png` -> `Eh nacht` */
 function captionFromName(file) {
   const base = path.basename(file, path.extname(file))
-  const text = base.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim()
-  return text.replace(/^\p{Ll}/u, (c) => c.toUpperCase())
+  const text = base
+    .replace(/^\d+\s*[-_.]?\s*/, '')
+    .replace(/[_-]+/g, ' ')
+    .replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2')
+    .replace(/\s+/g, ' ')
+    .trim()
+  const clean = text || base
+  return clean.replace(/^\p{Ll}/u, (c) => c.toUpperCase())
 }
 
 function formatBytes(bytes) {

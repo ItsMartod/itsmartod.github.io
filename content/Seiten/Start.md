@@ -14,7 +14,7 @@ BILD.
 **HAMBURG.**
 
 ### untertitel
-Videos, Screenshots und Thumbnails für Emergency Hamburg — kostenlos, als Anfänger.
+Videos, Screenshots und Thumbnails für Emergency Hamburg — kostenlos.
 
 ### was
 - **Videoschnitt**  
@@ -41,7 +41,7 @@ IMAGE.
 **HAMBURG.**
 
 ### untertitel
-Videos, screenshots and thumbnails for Emergency Hamburg — free, as a beginner.
+Videos, screenshots and thumbnails for Emergency Hamburg — free.
 
 ### was
 - **Video editing**  

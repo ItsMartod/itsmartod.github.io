@@ -17,7 +17,7 @@ verfuegbar_en: "Fan projects, EH community"
 Wer hier schneidet
 
 ### lead
-Ich heiße Martod. Videos, Screenshots, Thumbnails — für Emergency Hamburg, kostenlos.
+Ich bin Martod. Videos, Screenshots, Thumbnails — für Emergency Hamburg, kostenlos.
 
 ### werdegang
 - **Roblox** — Spiele gebaut.
