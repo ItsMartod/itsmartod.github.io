@@ -20,7 +20,7 @@ verfuegbar_en: "Fan projects, EH community"
 Wer hier schneidet
 
 ### lead
-Ich heiße Martod. Ich habe Spiele gebaut, bevor ich angefangen habe, Bilder zu bauen — und ich stehe noch am Anfang. Das ist keine Floskel, das ist der aktuelle Stand.
+Ich heiße Martod. Ich schneide Videos, bearbeite Screenshots und baue Thumbnails für Emergency Hamburg — kostenlos und als Anfänger. Hier steht, woher ich komme und wie ich arbeite.
 
 ### werdegang
 - **Roblox, Spieleentwicklung** — Systeme, Skripte, Oberflächen. Ich habe gelernt, dass man einen guten Ablauf erst merkt, wenn er fehlt.
@@ -55,7 +55,7 @@ About
 Who cuts here
 
 ### lead
-I am Martod. I built games before I started building images — and I am still at the beginning. That is not a phrase, that is where I am.
+I am Martod. I cut videos, edit screenshots and make thumbnails for Emergency Hamburg — free of charge and as a beginner. Here is where I come from and how I work.
 
 ### werdegang
 - **Roblox, game development** — systems, scripts, interfaces. I learned that you only notice a good routine when it is missing.

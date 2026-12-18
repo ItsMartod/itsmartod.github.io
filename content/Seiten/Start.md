@@ -14,7 +14,7 @@ BILD.
 **HAMBURG.**
 
 ### untertitel
-Ich bin Martod. Früher Roblox-Entwickler, heute lerne ich Video- und Bildbearbeitung — kostenlos, mit Schwerpunkt Emergency Hamburg.
+Ich schneide Videos, bearbeite Screenshots und baue Thumbnails — für Emergency Hamburg, kostenlos.
 
 ### intro_eyebrow
 Profil
@@ -23,11 +23,11 @@ Profil
 Vom System zum Schnitt
 
 ### intro
-Ich komme aus der Spieleentwicklung. Jahre in Roblox: Systeme, Skripte, Abläufe, die im Hintergrund laufen müssen, während vorne jemand spielt. Jetzt lerne ich das andere Ende — wie etwas aussieht, nicht wie es rechnet.
+Ich bin Martod. Ich schneide kurze Videos aus Emergency-Hamburg-Material, bearbeite Screenshots und baue Thumbnails. Was dabei entsteht, stelle ich hier kostenlos zum Herunterladen hin.
 
-**Ich bin Anfänger.** Ich schneide seit kurzem, probiere viel aus, und nicht jede Entscheidung sitzt beim ersten Versuch. Was ich kann, zeige ich. Was nicht, sage ich vorher.
+Angefangen habe ich in der Spieleentwicklung: Jahre in Roblox, Systeme, Skripte, Abläufe, die im Hintergrund laufen. Jetzt arbeite ich am anderen Ende — wie etwas aussieht, nicht wie es rechnet.
 
-Ich nehme **kein Geld**. Keine Rechnung, keine Gegenleistung. Ich mache das, weil ich besser werden will — und weil diese Stadt es wert ist, einmal ernst genommen zu werden.
+**Ich bin Anfänger.** Ich schneide seit kurzem, und nicht jede Entscheidung sitzt beim ersten Versuch. Was ich kann, zeige ich. Was nicht, sage ich vorher. Ich nehme **kein Geld** — keine Rechnung, keine Gegenleistung.
 
 ### was_eyebrow
 Schwerpunkte
@@ -37,17 +37,17 @@ Was ich mache
 
 ### was
 - **Videoschnitt**  
-  Material sichten, auf Musik schneiden, Farbe und Ton so, dass es zusammenpasst.
-- **Bildbearbeitung**  
-  Screenshots aufräumen, Licht setzen, Kontraste und Details.
+  Kurze Clips aus deinem Material, auf Musik geschnitten, Farbe und Ton angepasst.
+- **Screenshot-Bearbeitung**  
+  EH-Aufnahmen aufräumen: Licht, Kontrast, Details.
 - **Thumbnails**  
-  Titelbilder, die auch klein noch lesbar sind.
+  Titelbilder fürs Video, die auch klein noch lesbar sind.
 
 ### cta_titel
-Ein Video im Kopf?
+Clip, Bild oder Thumbnail?
 
 ### cta_text
-Schreib mir auf Discord. Eine Idee, ein Screenshot oder ein Clip reicht. Es kostet nichts, und wenn ich etwas nicht kann, sage ich das.
+Schreib mir auf Discord und schick das Material mit. Sag kurz, was es werden soll — den Rest übernehme ich, so gut ich kann. Kostet nichts.
 
 ## EN
 
@@ -60,7 +60,7 @@ IMAGE.
 **HAMBURG.**
 
 ### untertitel
-I am Martod. Former Roblox developer, now learning video and image editing — free of charge, focused on Emergency Hamburg.
+I cut videos, edit screenshots and make thumbnails — for Emergency Hamburg, free of charge.
 
 ### intro_eyebrow
 Profile
@@ -69,11 +69,11 @@ Profile
 From systems to edits
 
 ### intro
-I come from game development. Years in Roblox: systems, scripts, routines that had to keep running in the background while someone played. Now I am learning the other end — how something looks, not how it calculates.
+I am Martod. I cut short videos from Emergency Hamburg footage, edit screenshots and make thumbnails. Whatever comes out of it goes up here as a free download.
 
-**I am a beginner.** I have been editing for a short while, I try a lot of things, and not every decision lands on the first attempt. What I can do, I show. What I cannot, I say up front.
+I started in game development: years in Roblox, systems, scripts, routines running in the background. Now I work at the other end — how something looks, not how it calculates.
 
-I take **no money**. No invoice, no trade. I do this because I want to get better — and because this city is worth taking seriously for once.
+**I am a beginner.** I have been editing for a short while, and not every decision lands on the first attempt. What I can do, I show. What I cannot, I say up front. I take **no money** — no invoice, no trade.
 
 ### was_eyebrow
 Focus
@@ -83,14 +83,14 @@ What I do
 
 ### was
 - **Video editing**  
-  watch the footage, cut to music, colour and sound so it holds together.
-- **Image work**  
-  clean up screenshots, set light, contrast and detail.
+  Short clips from your footage, cut to music, colour and sound adjusted.
+- **Screenshot editing**  
+  Clean up EH captures: light, contrast, detail.
 - **Thumbnails**  
-  title images that still read at small size.
+  Title images for videos that still read at small size.
 
 ### cta_titel
-Got a video in mind?
+Clip, image or thumbnail?
 
 ### cta_text
-Message me on Discord. An idea, a screenshot or a clip is enough. It costs nothing, and if I cannot do something, I will tell you.
+Message me on Discord and send the material along. Tell me what it should become — I will handle the rest as well as I can. Costs nothing.

@@ -11,7 +11,7 @@ Galerie
 Bilder
 
 ### lead
-Screenshots, Bearbeitungen und Ausschnitte aus Emergency Hamburg. Alles kostenlos herunterladbar — anklicken, groß ansehen, runterladen.
+Screenshots und Bearbeitungen aus Emergency Hamburg — alles kostenlos herunterladbar. Anklicken, groß ansehen, Original mitnehmen.
 
 ## EN
 
@@ -22,4 +22,4 @@ Gallery
 Images
 
 ### lead
-Screenshots, edits and crops from Emergency Hamburg. Everything free to download — click, look closer, take it.
+Screenshots and edits from Emergency Hamburg — all free to download. Click, look closer, take the original.
