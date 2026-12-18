@@ -4,22 +4,16 @@ seite: galerie
 
 ## DE
 
-### eyebrow
-Galerie
-
 ### titel
 Bilder
 
 ### lead
-Screenshots und Bearbeitungen aus Emergency Hamburg — alles kostenlos herunterladbar. Anklicken, groß ansehen, Original mitnehmen.
+Screenshots und Bearbeitungen aus Emergency Hamburg — kostenlos herunterladen.
 
 ## EN
-
-### eyebrow
-Gallery
 
 ### titel
 Images
 
 ### lead
-Screenshots and edits from Emergency Hamburg — all free to download. Click, look closer, take the original.
+Screenshots and edits from Emergency Hamburg — free to download.
