@@ -17,15 +17,12 @@ verfuegbar_en: "Fan projects, EH community"
 Wer hier schneidet
 
 ### lead
-Ich bin Martod. Ich schneide Videos, bearbeite Screenshots und baue Thumbnails für Emergency Hamburg — kostenlos und als Anfänger.
+Ich heiße Martod. Videos, Screenshots, Thumbnails — für Emergency Hamburg, kostenlos.
 
 ### werdegang
-- **Roblox** — Spiele gebaut: Systeme, Skripte, Abläufe.
-- **Bild und Video** — Screenshots bearbeitet, jetzt kurze Clips.
-- **Jetzt** — EH-Community, kostenlos.
-
-### warum
-Emergency Hamburg sieht deutsch aus: Regen, Laternen, Busse, die wirklich fahren. Das will ich zeigen. Ich bin nicht der beste Editor hier, aber ich nehme es ernst.
+- **Roblox** — Spiele gebaut.
+- **Bild und Video** — Screenshots bearbeitet, jetzt Clips.
+- **Jetzt** — EH-Community.
 
 ### grenzen
 - **Keine Bezahlung.**
@@ -38,15 +35,12 @@ Emergency Hamburg sieht deutsch aus: Regen, Laternen, Busse, die wirklich fahren
 Who cuts here
 
 ### lead
-I am Martod. I cut videos, edit screenshots and make thumbnails for Emergency Hamburg — free of charge and as a beginner.
+I am Martod. Videos, screenshots, thumbnails — for Emergency Hamburg, free.
 
 ### werdegang
-- **Roblox** — built games: systems, scripts, routines.
-- **Image and video** — edited screenshots, now short clips.
-- **Now** — EH community, free of charge.
-
-### warum
-Emergency Hamburg looks German: rain, streetlights, buses that actually run. That is what I want to show. I am not the best editor here, but I take it seriously.
+- **Roblox** — built games.
+- **Image and video** — edited screenshots, now clips.
+- **Now** — EH community.
 
 ### grenzen
 - **No payment.**

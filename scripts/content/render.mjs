@@ -49,7 +49,7 @@ const T = {
     galTitel: 'Bilder',
     galLead: 'Screenshots, Bearbeitungen und Ausschnitte aus Emergency Hamburg. Alles kostenlos herunterladbar.',
     galEmptyTitel: 'Noch keine Bilder',
-    galEmptyText: 'Sobald Bilder im Ordner „Galerie“ liegen, erscheinen sie hier — ohne weitere Einstellung.',
+    galEmptyText: 'Noch nichts da. Schau bald wieder vorbei.',
     galHint: 'Klick zum Vergrößern',
     galNote: 'Alles kostenlos. Kein Konto, keine Anmeldung, keine Bedingungen.',
     download: 'Herunterladen',
@@ -99,7 +99,7 @@ const T = {
     galTitel: 'Images',
     galLead: 'Screenshots, edits and crops from Emergency Hamburg. Everything free to download.',
     galEmptyTitel: 'No images yet',
-    galEmptyText: 'As soon as images sit in the “Galerie” folder they show up here — no other setting.',
+    galEmptyText: 'Nothing here yet. Check back soon.',
     galHint: 'Click to enlarge',
     galNote: 'All free. No account, no sign-up, no conditions.',
     download: 'Download',
@@ -495,19 +495,34 @@ export function renderHome(ctx, lang, item, paths) {
   const t = T[lang]
   const slots = item.slots[lang]
 
+  const stats = (lang === 'de'
+    ? [
+        ['0 €', 'Kostenlos'],
+        ['2026', 'Anfänger seit'],
+        ['EH', 'Fokus'],
+        ['Discord', 'dev.martod']
+      ]
+    : [
+        ['0 €', 'Free of charge'],
+        ['2026', 'Beginner since'],
+        ['EH', 'Focus'],
+        ['Discord', 'dev.martod']
+      ])
+    .map(
+      ([value, label], i) =>
+        `<div class="stat" data-reveal style="--d:${i * 70}ms"><span class="stat__v">${esc(
+          value
+        )}</span><span class="stat__k">${esc(label)}</span></div>`
+    )
+    .join('')
+
   const intro = `<section class="sec" id="profil">
   <div class="wrap">
     ${sectionHead(
-      slots.intro_eyebrow || (lang === 'de' ? 'Profil' : 'Profile'),
-      slots.intro_titel || (lang === 'de' ? 'Wer hier arbeitet' : 'Who is behind this')
+      slots.intro_eyebrow || (lang === 'de' ? 'Auf einen Blick' : 'At a glance'),
+      slots.intro_titel || (lang === 'de' ? 'Kurz zu mir' : 'Short version')
     )}
-    <div class="profil">
-      <aside class="profil__side" data-reveal>${idCard(ctx, lang)}</aside>
-      <div class="profil__text prose prose--lead" data-reveal style="--d:120ms">${md(
-        slots.intro || slots.body || '',
-        ctx
-      )}</div>
-    </div>
+    <div class="stats">${stats}</div>
   </div>
 </section>`
 
@@ -598,11 +613,8 @@ export function renderAbout(ctx, lang, item, paths) {
   const facts = [
     [t.rolle, ctx.site.rolle[lang]],
     [t.standort, ctx.site.standort[lang]],
-    [t.sprachen, pick('sprachen')],
     [t.werkzeug, pick('werkzeug')],
     [t.erfahrung, pick('erfahrung')],
-    [t.kosten, ctx.site.kosten[lang]],
-    [t.verfuegbar, pick('verfuegbar')],
     [t.contact, ctx.site.discord],
   ].filter(([, value]) => value)
 

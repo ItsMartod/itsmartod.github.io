@@ -5,21 +5,21 @@ seite: kontakt
 ## DE
 
 ### titel
-Schreib mir auf Discord
+Kontakt
 
 ### lead
-Kontakt läuft nur über Discord.
+Nur über Discord.
 
 ### body
-Ich mache das kostenlos — kein Preis, keine Rechnung. Schick mir das Material und sag, was es werden soll. Wenn ich mir etwas nicht zutraue, sage ich es vorher.
+Schick mir das Material und sag, was es werden soll. Was ich nicht kann, sage ich vorher.
 
 ## EN
 
 ### titel
-Message me on Discord
+Contact
 
 ### lead
-Contact runs through Discord only.
+Discord only.
 
 ### body
-I do this for free — no price, no invoice. Send me the material and tell me what it should become. If I cannot do something, I say so up front.
+Send me the material and tell me what it should become. What I cannot do, I say up front.

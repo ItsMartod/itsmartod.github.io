@@ -14,10 +14,7 @@ BILD.
 **HAMBURG.**
 
 ### untertitel
-Ich schneide Videos, bearbeite Screenshots und baue Thumbnails für Emergency Hamburg. Kostenlos.
-
-### intro
-Ich bin Martod. Früher habe ich in Roblox Spiele gebaut, heute lerne ich Video- und Bildbearbeitung — als Anfänger, ohne Geld zu nehmen.
+Videos, Screenshots und Thumbnails für Emergency Hamburg — kostenlos, als Anfänger.
 
 ### was
 - **Videoschnitt**  
@@ -25,7 +22,7 @@ Ich bin Martod. Früher habe ich in Roblox Spiele gebaut, heute lerne ich Video-
 - **Screenshot-Bearbeitung**  
   Licht, Kontrast, Details.
 - **Thumbnails**  
-  Titelbilder, die klein noch lesbar sind.
+  Titelbilder, klein noch lesbar.
 
 ### cta_titel
 Clip, Bild oder Thumbnail?
@@ -44,10 +41,7 @@ IMAGE.
 **HAMBURG.**
 
 ### untertitel
-I cut videos, edit screenshots and make thumbnails for Emergency Hamburg. Free of charge.
-
-### intro
-I am Martod. I used to build games in Roblox, now I am learning video and image editing — as a beginner, without taking money.
+Videos, screenshots and thumbnails for Emergency Hamburg — free, as a beginner.
 
 ### was
 - **Video editing**  
@@ -55,7 +49,7 @@ I am Martod. I used to build games in Roblox, now I am learning video and image 
 - **Screenshot editing**  
   Light, contrast, detail.
 - **Thumbnails**  
-  Title images that still read at small size.
+  Title images, readable small.
 
 ### cta_titel
 Clip, image or thumbnail?
