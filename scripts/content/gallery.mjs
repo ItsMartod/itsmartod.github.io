@@ -4,17 +4,25 @@ import { walk } from './notes.mjs'
 
 const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif'])
 
-/** `01-eh-nacht.png` -> `Eh nacht` */
-function captionFromName(file) {
+/** Standalone token that marks an image as view-only: `01_bild_nd.png` */
+const NO_DOWNLOAD = 'nd'
+
+/** `01-eh-nacht.png` -> `Eh nacht`; `01_bild_nd.png` -> `Bild` */
+function tokensFromName(file) {
   const base = path.basename(file, path.extname(file))
-  const text = base
-    .replace(/^\d+\s*[-_.]?\s*/, '')
-    .replace(/[_-]+/g, ' ')
-    .replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2')
-    .replace(/\s+/g, ' ')
-    .trim()
-  const clean = text || base
-  return clean.replace(/^\p{Ll}/u, (c) => c.toUpperCase())
+  return base
+    .split(/[\s._-]+/)
+    .filter(Boolean)
+    .flatMap((t) => t.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2').split(' '))
+    .filter(Boolean)
+}
+
+function captionFromTokens(tokens) {
+  const words = tokens.filter((t) => t.toLowerCase() !== NO_DOWNLOAD)
+  if (words.length && /^\d+$/.test(words[0])) words.shift()
+  const text = words.join(' ').trim()
+  if (!text) return 'Bild'
+  return text.replace(/^\p{Ll}/u, (c) => c.toUpperCase())
 }
 
 function formatBytes(bytes) {
@@ -27,6 +35,7 @@ function formatBytes(bytes) {
 /**
  * Everything in `content/Galerie/` is the gallery. Drop an image in, it shows up.
  * Order is the file name, natural sorted (`01-`, `02-`, ...).
+ * A file with a standalone `nd` token is shown but never offered as a download.
  */
 export async function scanGallery(content) {
   const dir = path.join(content, 'Galerie')
@@ -37,9 +46,12 @@ export async function scanGallery(content) {
     const stat = await fs.stat(file)
     const name = path.basename(file)
     const ext = path.extname(file).toLowerCase()
+    const tokens = tokensFromName(file)
+    const noDownload = tokens.some((t) => t.toLowerCase() === NO_DOWNLOAD)
     items.push({
       name,
-      title: captionFromName(file),
+      title: captionFromTokens(tokens),
+      noDownload,
       ext,
       extLabel: ext.replace('.', '').toUpperCase(),
       bytes: stat.size,

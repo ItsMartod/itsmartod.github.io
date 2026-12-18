@@ -113,12 +113,13 @@ async function build() {
 
   const galleryFiles = await scanGallery(CONTENT)
   const galleryNames = galleryFiles.map((g) => g.name)
+  const downloadableNames = galleryFiles.filter((g) => !g.noDownload).map((g) => g.name)
 
   const mediaInfo = await prepareMedia({
     content: CONTENT,
     root: ROOT,
     names: [...collectMediaNames(notes), ...galleryNames],
-    downloads: galleryNames,
+    downloads: downloadableNames,
   })
 
   const site = buildSite(notes)
