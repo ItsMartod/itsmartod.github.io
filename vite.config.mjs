@@ -88,9 +88,38 @@ function rootLinks() {
   }
 }
 
+/**
+ * Pages committed to the repo carry Vite's dev paths (/src/styles/main.css,
+ * /src/js/main.js). A browser still holding one of those raw pages from an
+ * earlier deploy gets 404s for both and shows an unstyled page even though
+ * the live site is fine. Mirror the built bundle under those paths too, so
+ * stale pages resolve to the real CSS and JS.
+ */
+function sourcePathAliases() {
+  return {
+    name: 'source-path-aliases',
+    apply: 'build',
+    closeBundle() {
+      const out = path.resolve('dist')
+      const assets = path.join(out, 'assets')
+      if (!fs.existsSync(assets)) return
+      for (const file of fs.readdirSync(assets)) {
+        if (/^main-.*\.css$/.test(file)) {
+          fs.mkdirSync(path.join(out, 'src', 'styles'), { recursive: true })
+          fs.copyFileSync(path.join(assets, file), path.join(out, 'src', 'styles', 'main.css'))
+        }
+        if (/^main-.*\.js$/.test(file)) {
+          fs.mkdirSync(path.join(out, 'src', 'js'), { recursive: true })
+          fs.copyFileSync(path.join(assets, file), path.join(out, 'src', 'js', 'main.js'))
+        }
+      }
+    },
+  }
+}
+
 export default defineConfig({
   base,
-  plugins: [alternateLinks(), rootLinks()],
+  plugins: [alternateLinks(), rootLinks(), sourcePathAliases()],
   server: {
     port: 5173,
     open: false,
