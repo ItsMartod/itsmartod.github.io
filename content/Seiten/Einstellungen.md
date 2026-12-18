@@ -12,7 +12,7 @@ kosten_de: "Kostenlos"
 kosten_en: "Free"
 schwerpunkte_de: "Schnitt, Thumbnails, Bildbearbeitung"
 schwerpunkte_en: "Editing, Thumbnails, Image work"
-discord: "Martod"
+discord: "dev.martod"
 email: ""
 youtube: ""
 github: ""
@@ -27,7 +27,7 @@ Diese Notiz steuert den Rahmen der Seite: Name, Rolle, Kontakt, Schwerpunkte.
 - **kosten** — steht auf der Startseite in der Profilkarte.
 - **schwerpunkte_de / schwerpunkte_en** — kommagetrennt. Ohne `_en` wird der deutsche Text genommen.
 
-%%TODO: discord ist dein Anzeigename. Wenn du den genauen @Namen willst, hier eintragen.%%
+%%discord ist der einzige Kontaktweg.%%
 
 ## EN
 This note controls the shell of the site: name, role, contact, focus areas.

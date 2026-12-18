@@ -17,7 +17,7 @@ verfuegbar_en: "Fan projects, EH community"
 Wer hier schneidet
 
 ### lead
-Ich heiße Martod. Ich schneide Videos, bearbeite Screenshots und baue Thumbnails für Emergency Hamburg — kostenlos und als Anfänger.
+Ich bin Martod. Ich schneide Videos, bearbeite Screenshots und baue Thumbnails für Emergency Hamburg — kostenlos und als Anfänger.
 
 ### werdegang
 - **Roblox** — Spiele gebaut: Systeme, Skripte, Abläufe.
