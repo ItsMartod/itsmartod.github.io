@@ -18,6 +18,22 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # Auto-enabled Pages on *.github.io repos points at the branch, which serves
+      # the raw source and breaks public/ paths. Switch the source to GitHub
+      # Actions so only this workflow deploys. Fine-grained token may lack admin
+      # rights for this call — harmless if it is rejected.
+      - name: Pages-Quelle auf GitHub Actions stellen
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsS -X PUT \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/pages" \
+            -d '{"build_type":"workflow"}' > /dev/null || echo "Pages-Quelle nicht aenderbar, bitte in Settings -> Pages umstellen"
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
