@@ -3,7 +3,7 @@ import path from 'node:path'
 import matter from 'gray-matter'
 
 /**
- * Recursively list files. Skips dot-directories (.obsidian, .trash).
+ * Recursively list files. Dot-directories and dot-files are skipped.
  */
 export async function walk(dir, acc = []) {
   let entries
@@ -23,7 +23,7 @@ export async function walk(dir, acc = []) {
 
 export async function readNote(file) {
   const raw = await fs.readFile(file, 'utf8')
-  // Obsidian comments `%% ... %%` never reach the site
+  // `%% ... %%` blocks are author notes and never reach the site
   const cleaned = raw.replace(/\uFEFF/g, '').replace(/%%[\s\S]*?%%/g, '')
   const { data, content } = matter(cleaned)
   return { file, data, content }

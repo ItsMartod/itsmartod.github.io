@@ -2,13 +2,14 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { walk, readNote, splitLangs, parseSlots, wikiName, toArray, slugify } from './content/vault.mjs'
+import { walk, readNote, splitLangs, parseSlots, wikiName, toArray, slugify } from './content/notes.mjs'
 import { prepareMedia } from './content/media.mjs'
 import { scanGallery } from './content/gallery.mjs'
 import { renderHome, renderGallery, renderAbout, renderContact, renderLegal, render404 } from './content/render.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const VAULT = process.env.PORTFOLIO_VAULT || 'C:\\Users\\Today\\Vaults\\.portfolioV1'
+// Content lives inside the project. Nothing outside this folder is read.
+const CONTENT = process.env.PORTFOLIO_CONTENT || path.join(ROOT, 'content')
 const BASE = (process.env.BASE_PATH || '/').replace(/\/*$/, '/')
 const SHOW_DRAFTS = process.env.PORTFOLIO_DRAFTS === '1'
 const WATCH = process.argv.includes('--watch')
@@ -30,12 +31,11 @@ function bi(data, key, fallback = '') {
 }
 
 async function loadNotes() {
-  const files = (await walk(VAULT)).filter((f) => f.toLowerCase().endsWith('.md'))
+  const files = (await walk(CONTENT)).filter((f) => f.toLowerCase().endsWith('.md'))
   const notes = []
   for (const file of files) {
-    const rel = path.relative(VAULT, file).split(path.sep).join('/')
-    if (rel.startsWith('Vorlagen/') || rel === 'Welcome.md' || rel === 'Produktion.md') continue
-    if (rel.startsWith('Galerie/')) continue
+    const rel = path.relative(CONTENT, file).split(path.sep).join('/')
+    if (rel.toLowerCase().startsWith('galerie/')) continue
     const note = await readNote(file)
     const langs = splitLangs(note.content)
     notes.push({ ...note, rel, langs, inFolder: rel.split('/')[0] })
@@ -111,11 +111,11 @@ async function build() {
   const t0 = Date.now()
   const notes = await loadNotes()
 
-  const galleryFiles = await scanGallery(VAULT)
+  const galleryFiles = await scanGallery(CONTENT)
   const galleryNames = galleryFiles.map((g) => g.name)
 
   const mediaInfo = await prepareMedia({
-    vault: VAULT,
+    content: CONTENT,
     root: ROOT,
     names: [...collectMediaNames(notes), ...galleryNames],
     downloads: galleryNames,
@@ -217,9 +217,9 @@ async function build() {
   await fs.writeFile(manifestPath, JSON.stringify([...current].sort(), null, 2), 'utf8')
 
   const missingPages = ['start', 'galerie', 'ueber', 'kontakt', 'datenschutz'].filter((k) => !pageItem(notes, k))
-  if (missingPages.length) log(`  ! fehlende Seiten in der Vault: ${missingPages.join(', ')}`)
+  if (missingPages.length) log(`  ! fehlende Seiten in content/: ${missingPages.join(', ')}`)
   if (mediaInfo.missing.length) log(`  ! fehlende Dateien: ${mediaInfo.missing.join(', ')}`)
-  if (!gallery.length) log('  i Galerie ist leer: Bilder in den Ordner "Galerie" legen')
+  if (!gallery.length) log('  i Galerie ist leer: Bilder in content/Galerie legen')
 
   log(
     `content  ${gallery.length} Bilder · ${mediaInfo.map.size} Medien · ${written.length} Seiten · ${Date.now() - t0} ms`
@@ -244,14 +244,13 @@ if (WATCH) {
     }
   }
   chokidar
-    .watch(VAULT, {
+    .watch(CONTENT, {
       ignoreInitial: true,
-      ignored: (p) => p.includes(`${path.sep}.obsidian`),
     })
     .on('all', (event, file) => {
       if (event === 'addDir' || event === 'unlinkDir') return
       clearTimeout(timer)
       timer = setTimeout(run, 200)
     })
-  log('watch    Vault beobachtet')
+  log('watch    content/ beobachtet')
 }

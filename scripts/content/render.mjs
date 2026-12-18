@@ -128,7 +128,7 @@ function headline(text) {
   return inline(text).replace(/\n/g, '<br>')
 }
 
-/** Markdown -> HTML, resolving vault wiki-embeds to copied media. */
+/** Markdown -> HTML, resolving note wiki-embeds to copied media. */
 function md(text, ctx) {
   if (!text) return ''
   const prepared = String(text)

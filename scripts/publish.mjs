@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Inhalt aus dem Vault holen, bauen, committen, pushen.
+ * Inhalt lesen, bauen, committen, pushen.
  *
  *   npm run publish
  *
- * Das ist alles, was nach einer Aenderung im Vault noetig ist.
+ * Das ist alles, was nach einer Aenderung an content/ noetig ist.
  * `npm run dev` bleibt fuer die Vorschau auf localhost.
  */
 import { execFileSync } from 'node:child_process'
@@ -35,7 +35,7 @@ function git(args, { quiet = false } = {}) {
   })
 }
 
-run('Vault lesen und Seiten bauen', node, [path.join(ROOT, 'scripts', 'build-content.mjs')])
+run('Inhalt lesen und Seiten bauen', node, [path.join(ROOT, 'scripts', 'build-content.mjs')])
 run('Produktionsbuild pruefen', node, [path.join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js'), 'build'])
 
 const branch = git(['rev-parse', '--abbrev-ref', 'HEAD'], { quiet: true }).trim()

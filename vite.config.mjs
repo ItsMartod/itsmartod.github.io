@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const SKIP = new Set(['node_modules', 'dist', '.git', 'public', 'src', 'scripts', '.github', '.obsidian'])
+const SKIP = new Set(['node_modules', 'dist', '.git', 'public', 'src', 'scripts', '.github', 'content'])
 
 function htmlFiles(dir) {
   const acc = []

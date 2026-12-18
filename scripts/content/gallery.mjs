@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { walk } from './vault.mjs'
+import { walk } from './notes.mjs'
 
 const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif'])
 
@@ -19,11 +19,11 @@ function formatBytes(bytes) {
 }
 
 /**
- * Everything in `Galerie/` is the gallery. Drop an image in, it shows up.
+ * Everything in `content/Galerie/` is the gallery. Drop an image in, it shows up.
  * Order is the file name, natural sorted (`01-`, `02-`, ...).
  */
-export async function scanGallery(vault) {
-  const dir = path.join(vault, 'Galerie')
+export async function scanGallery(content) {
+  const dir = path.join(content, 'Galerie')
   const found = (await walk(dir)).filter((f) => IMAGE_EXT.has(path.extname(f).toLowerCase()))
 
   const items = []

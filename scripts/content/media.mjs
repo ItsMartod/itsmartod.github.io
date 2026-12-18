@@ -2,7 +2,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import sharp from 'sharp'
-import { walk, slugify } from './vault.mjs'
+import { walk, slugify } from './notes.mjs'
 
 const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.svg'])
 const VIDEO_EXT = new Set(['.mp4', '.webm'])
@@ -15,7 +15,7 @@ function stamp(stat) {
 }
 
 /**
- * Copies every referenced asset from the vault into public/media,
+ * Copies every referenced asset from content/ into public/media,
  * converting raster images to webp (large + small).
  *
  * Names listed in `downloads` are additionally copied to public/downloads
@@ -23,7 +23,7 @@ function stamp(stat) {
  *
  * Returns Map<lowercase basename, { large, small, width, height, kind, download, bytes }>
  */
-export async function prepareMedia({ vault, root, names, downloads = [] }) {
+export async function prepareMedia({ content, root, names, downloads = [] }) {
   const outDir = path.join(root, 'public', 'media')
   const dlDir = path.join(root, 'public', 'downloads')
   await fs.mkdir(outDir, { recursive: true })
@@ -32,7 +32,7 @@ export async function prepareMedia({ vault, root, names, downloads = [] }) {
   const downloadSet = new Set(downloads.map((n) => path.basename(String(n)).toLowerCase()))
 
   const index = new Map()
-  for (const file of await walk(vault)) {
+  for (const file of await walk(content)) {
     const ext = path.extname(file).toLowerCase()
     if (!IMAGE_EXT.has(ext) && !VIDEO_EXT.has(ext)) continue
     index.set(path.basename(file).toLowerCase(), file)
@@ -153,7 +153,7 @@ export async function prepareMedia({ vault, root, names, downloads = [] }) {
     if (!written.has(file)) await fs.rm(path.join(outDir, file), { force: true })
   }
 
-  // and downloads that no longer exist in the vault
+  // and downloads that no longer exist in content/
   for (const file of await fs.readdir(dlDir)) {
     if (!downloadsWritten.has(file)) await fs.rm(path.join(dlDir, file), { force: true })
   }
